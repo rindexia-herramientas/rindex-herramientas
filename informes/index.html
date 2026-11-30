@@ -322,7 +322,14 @@ $('form').addEventListener('submit', function(e){
     whatsapp:$('whatsapp').value.trim(), obs:$('obs').value.trim(), respuestas:resp };
   var btn = $('enviar'); btn.disabled = true; btn.textContent = 'Enviando…';
   var listo = function(){ $('gracias-mail').textContent = email; $('form-zona').classList.add('oculto'); $('gracias').classList.remove('oculto'); };
-  if (!SCRIPT_URL){ setTimeout(listo, 600); return; } // vista previa sin conexión
+  if (!SCRIPT_URL){ // mientras el script no esté conectado, el pedido sale por mail
+    var cuerpo = 'Servicio: ' + datos.servicio + '\nNombre: ' + datos.nombre + '\nEmpresa: ' + datos.empresa + '\nEmail: ' + datos.email +
+      '\nWhatsApp: ' + datos.whatsapp + '\n\n' + Object.keys(resp).map(function(k){return k + ' ' + resp[k];}).join('\n') + '\n\nObservaciones: ' + datos.obs;
+    location.href = 'mailto:hola@rindexia.com?subject=' + encodeURIComponent('Pedido de presupuesto: ' + datos.servicio) + '&body=' + encodeURIComponent(cuerpo);
+    btn.disabled = false; btn.textContent = 'Quiero mi presupuesto';
+    err.style.color = '#166534'; err.textContent = 'Se abrió tu mail con el pedido listo: tocá Enviar y te respondemos con el presupuesto.';
+    return;
+  }
   fetch(SCRIPT_URL, { method:'POST', mode:'no-cors', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify(datos) })
     .then(listo)
     .catch(function(){ btn.disabled=false; btn.textContent='Quiero mi presupuesto'; err.textContent='No se pudo enviar. Probá de nuevo o escribinos a hola@rindexia.com.'; });
