@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Informes a medida: origen de fondos, planillas de liquidación, flujo de fondos — Rindex</title>
+<meta name="description" content="Te armamos el informe que necesitás presentar: carpeta de origen de fondos, planilla de liquidación de intereses para abogados, flujo de fondos para el banco o informe de gestión mensual. Pedí tu presupuesto en minutos.">
+<link rel="canonical" href="https://herramientas.rindexia.com/informes/">
+<meta property="og:title" content="Informes a medida — Rindex">
+<meta property="og:description" content="Mandanos tus datos y te devolvemos un informe prolijo, listo para presentar. Presupuesto automático en minutos.">
+<meta property="og:url" content="https://herramientas.rindexia.com/informes/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://herramientas.rindexia.com/informes/img/muestra-informe-gestion.jpg">
+<link rel="icon" href="../assets/logo-rindex.png">
+<style>
+:root{
+  --navy:#1B1740; --navy2:#241E52; --violet:#7C3AED; --violet-soft:#A78BFA;
+  --pink:#EC4899; --grad: linear-gradient(120deg,#7C3AED 0%,#C026D3 55%,#EC4899 100%);
+  --bg:#F5F3FC; --card-bg:#FFFFFF; --line:#E4DEF7; --text:#241E3D; --text-soft:#6B6484; --ok-bg:#F1EBFF;
+}
+*{box-sizing:border-box;}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Poppins","Segoe UI",Arial,sans-serif;padding-bottom:48px;}
+h1,h2,h3{font-family:"Poppins","Segoe UI",Arial,sans-serif;}
+
+header.top{background:var(--navy);
+  background-image:radial-gradient(circle at 15% 20%, rgba(124,58,237,.35), transparent 45%),
+    radial-gradient(circle at 85% 80%, rgba(236,72,153,.30), transparent 50%);
+  color:#fff;padding:22px 20px 30px;}
+.top-inner{max-width:1100px;margin:0 auto;display:flex;align-items:center;gap:14px;}
+.top-inner img{width:52px;height:52px;border-radius:50%;box-shadow:0 0 0 3px rgba(255,255,255,.15);}
+.top-title{display:flex;flex-direction:column;}
+.top-title .brand{font-size:20px;font-weight:700;letter-spacing:.3px;}
+.top-title .tag{font-size:12.5px;color:#CBB9FF;margin-top:1px;}
+.hero{max-width:1100px;margin:18px auto 0;}
+.hero h1{font-size:26px;line-height:1.25;margin:0 0 8px;}
+.hero h1 span{background:linear-gradient(90deg,#F9A8D4,#C4B5FD);-webkit-background-clip:text;background-clip:text;color:transparent;}
+.hero p{font-size:13.5px;color:#D9CFFB;line-height:1.55;margin:0;max-width:760px;}
+.pasos{max-width:1100px;margin:16px auto 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;}
+.paso{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:10px 12px;font-size:11.5px;color:#E9E3FF;line-height:1.4;}
+.paso b{display:block;color:#fff;font-size:12.5px;margin-bottom:2px;}
+.paso .n{display:inline-flex;width:20px;height:20px;border-radius:50%;background:var(--grad);color:#fff;font-size:11px;font-weight:700;align-items:center;justify-content:center;margin-bottom:6px;}
+@media (max-width:760px){.pasos{grid-template-columns:repeat(2,minmax(0,1fr));}.hero h1{font-size:21px;}}
+
+.seccion{max-width:1100px;margin:0 auto;padding:24px 18px 0;}
+.seccion h2{font-size:17px;color:var(--navy);margin:0 0 4px;}
+.seccion p.sub{font-size:12px;color:var(--text-soft);margin:0 0 14px;}
+
+/* ---------- GALERÍA ---------- */
+.galeria{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;}
+@media (max-width:900px){.galeria{grid-template-columns:repeat(2,minmax(0,1fr));}}
+.muestra{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px;cursor:pointer;text-align:left;
+  font-family:inherit;color:inherit;display:flex;flex-direction:column;gap:8px;transition:transform .15s, box-shadow .15s;}
+.muestra:hover,.muestra.activa{transform:translateY(-3px);box-shadow:0 10px 24px rgba(124,58,237,.16);border-color:var(--violet-soft);}
+.muestra.activa{outline:2px solid var(--violet);}
+.thumb{position:relative;border-radius:8px;overflow:hidden;aspect-ratio:794/1123;background:#EEE9FA;}
+.thumb img,.visor img{width:100%;height:100%;object-fit:cover;display:block;user-select:none;-webkit-user-drag:none;pointer-events:none;}
+.thumb::after,.visor::after{content:"";position:absolute;inset:0;}
+.muestra .t{font-size:12.5px;font-weight:700;color:var(--navy);line-height:1.3;}
+.muestra .d{font-size:10.5px;color:var(--text-soft);line-height:1.4;}
+
+/* ---------- FORMULARIO + VISOR ---------- */
+.wrap{max-width:1100px;margin:0 auto;padding:26px 18px 0;display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:22px;align-items:flex-start;}
+@media (max-width:900px){.wrap{grid-template-columns:1fr;}}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 4px 18px rgba(76,29,149,.06);}
+.card h2{font-size:16px;color:var(--navy);margin:0 0 2px;}
+.card p.sub{font-size:11.5px;color:var(--text-soft);margin:0 0 14px;}
+fieldset{border:1px solid var(--line);border-radius:12px;margin:0 0 12px;padding:10px 14px 14px;}
+legend{font-weight:700;color:var(--violet);font-size:11.5px;padding:0 6px;text-transform:uppercase;letter-spacing:.3px;}
+label{display:block;font-size:11.5px;margin-top:10px;color:var(--text);font-weight:600;}
+.opc{font-weight:400;color:var(--text-soft);}
+input[type=text],input[type=email],input[type=tel],select,textarea{width:100%;padding:9px 10px;font-size:13px;border:1px solid var(--line);border-radius:9px;
+  margin-top:4px;font-family:inherit;background:#FBFAFF;color:var(--text);}
+textarea{min-height:90px;resize:vertical;}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--violet-soft);background:#fff;box-shadow:0 0 0 3px rgba(124,58,237,.12);}
+select#servicio{font-weight:600;color:var(--navy);border-color:var(--violet-soft);background:#fff;}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+@media (max-width:560px){.row2{grid-template-columns:1fr;}}
+.hint{font-size:10.5px;color:var(--text-soft);margin-top:4px;line-height:1.4;}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;}
+.chips label{margin:0;font-weight:500;font-size:12px;}
+.chips input{position:absolute;opacity:0;pointer-events:none;}
+.chips span{display:inline-block;padding:7px 12px;border:1px solid var(--line);border-radius:999px;background:#FBFAFF;cursor:pointer;}
+.chips input:checked + span{background:var(--ok-bg);border-color:var(--violet);color:var(--violet);font-weight:600;}
+.chips input:focus-visible + span{box-shadow:0 0 0 3px rgba(124,58,237,.25);}
+.check{display:flex;gap:8px;align-items:flex-start;font-weight:500;font-size:11.5px;line-height:1.45;margin-top:4px;}
+.check input{margin-top:3px;accent-color:var(--violet);width:15px;height:15px;flex:none;}
+.btn{width:100%;margin-top:14px;border:none;border-radius:11px;padding:13px 16px;font-family:inherit;font-size:14px;font-weight:700;color:#fff;
+  background:var(--grad);cursor:pointer;box-shadow:0 8px 20px rgba(124,58,237,.28);}
+.btn:hover{filter:brightness(1.05);}
+.btn[disabled]{opacity:.6;cursor:wait;}
+.oculto{display:none !important;}
+.mini{display:none;}
+@media (max-width:900px){.mini{display:flex;gap:12px;align-items:center;margin-top:10px;background:#F5F3FC;border-radius:10px;padding:8px;}
+.mini .thumb{width:120px;flex:none;}.mini span{font-size:11.5px;color:var(--text-soft);line-height:1.4;}.visor-card .visor{display:none;}}
+
+.visor-card{position:sticky;top:16px;display:flex;flex-direction:column;gap:12px;}
+.visor{position:relative;border-radius:12px;overflow:hidden;aspect-ratio:794/1123;background:#EEE9FA;border:1px solid var(--line);}
+.visor-vacio{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:8px;height:100%;padding:24px;color:var(--text-soft);font-size:12.5px;}
+.visor-vacio img{width:64px;height:64px;border-radius:50%;}
+.incluye{font-size:12px;line-height:1.5;}
+.incluye h3{font-size:14px;color:var(--navy);margin:0 0 6px;}
+.incluye ul{margin:0;padding-left:18px;}
+.incluye li{margin-bottom:3px;}
+.precio{display:inline-block;margin-top:8px;background:var(--ok-bg);color:var(--violet);font-weight:700;font-size:11.5px;border-radius:999px;padding:5px 11px;}
+
+.ok{background:#E9FBEF;border:1px solid #B7EDC7;border-radius:14px;padding:18px;color:#166534;font-size:13.5px;line-height:1.55;}
+.ok b{display:block;font-size:16px;margin-bottom:4px;}
+.legal{max-width:1100px;margin:18px auto 0;padding:0 18px;}
+.legal .box{background:#FFF7DA;border:1px solid #F3DE9E;border-radius:12px;padding:12px 16px;font-size:11.5px;color:#7A4E00;line-height:1.5;}
+.footnote{font-size:10.5px;color:var(--text-soft);text-align:center;margin-top:22px;line-height:1.5;}
+.footnote a{color:var(--violet);text-decoration:none;font-weight:600;}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-inner">
+    <img src="../assets/logo-rindex.png" alt="Rindex">
+    <div class="top-title">
+      <span class="brand">Rindex · Informes a medida</span>
+      <span class="tag">La IA que te paga en horas</span>
+    </div>
+  </div>
+  <div class="hero">
+    <h1>Vos mandás los datos. <span>Nosotros te devolvemos el informe listo para presentar.</span></h1>
+    <p>Carpetas de origen de fondos, planillas de liquidación para abogados, flujos de fondos para pedir un crédito e informes de gestión para tu pyme. Elegí el que necesitás, mirá cómo queda y pedí tu presupuesto: te llega por mail en unos minutos.</p>
+  </div>
+  <div class="pasos">
+    <div class="paso"><span class="n">1</span><b>Contanos qué necesitás</b>Completás el formulario de abajo. Sin mandar documentos todavía.</div>
+    <div class="paso"><span class="n">2</span><b>Recibís el presupuesto</b>Te llega por mail el precio estimado y el plazo de entrega.</div>
+    <div class="paso"><span class="n">3</span><b>Aceptás y mandás la info</b>Aceptás el acuerdo de confidencialidad y subís todo a una carpeta privada.</div>
+    <div class="paso"><span class="n">4</span><b>Te entregamos el informe</b>En PDF listo para presentar, y en Excel cuando corresponde.</div>
+  </div>
+</header>
+
+<section class="seccion" aria-labelledby="t-muestras">
+  <h2 id="t-muestras">Así quedan los informes</h2>
+  <p class="sub">Muestras con datos inventados. Tocá una para elegirla en el formulario.</p>
+  <div class="galeria" id="galeria"></div>
+</section>
+
+<div class="wrap" id="pedido">
+  <div class="card">
+    <div id="form-zona">
+      <h2>Pedí tu presupuesto</h2>
+      <p class="sub">Tarda 2 minutos. No te pedimos documentación en este paso.</p>
+      <form id="form" novalidate>
+        <fieldset>
+          <legend>¿Qué informe necesitás?</legend>
+          <label for="servicio">Tipo de informe</label>
+          <select id="servicio" name="servicio" required>
+            <option value="">Elegí una opción…</option>
+          </select>
+          <p class="hint" id="servicio-desc">Al elegirlo vas a ver a la derecha una muestra de cómo queda.</p>
+          <div class="mini oculto" id="mini"><div class="thumb"><img id="mini-img" alt="" draggable="false"></div><span id="mini-txt"></span></div>
+          <div id="preguntas"></div>
+        </fieldset>
+
+        <fieldset id="fs-comunes" class="oculto">
+          <legend>Sobre tus datos</legend>
+          <div id="comunes"></div>
+          <label for="obs">Observaciones <span class="opc">(opcional)</span></label>
+          <textarea id="obs" name="obs" placeholder="Para qué lo necesitás, quién lo va a leer, fechas importantes, dudas…"></textarea>
+        </fieldset>
+
+        <fieldset>
+          <legend>Tus datos</legend>
+          <div class="row2">
+            <div><label for="nombre">Nombre y apellido</label><input type="text" id="nombre" name="nombre" autocomplete="name" required></div>
+            <div><label for="empresa">Empresa o estudio <span class="opc">(opcional)</span></label><input type="text" id="empresa" name="empresa" autocomplete="organization"></div>
+          </div>
+          <div class="row2">
+            <div><label for="email">Email</label><input type="email" id="email" name="email" autocomplete="email" required><p class="hint">Ahí te llega el presupuesto.</p></div>
+            <div><label for="whatsapp">WhatsApp <span class="opc">(opcional)</span></label><input type="tel" id="whatsapp" name="whatsapp" autocomplete="tel"></div>
+          </div>
+          <label class="check"><input type="checkbox" id="acepto" required> <span>Acepto que Rindex use estos datos solo para responder mi consulta. La documentación se pide recién si acepto el presupuesto, con un acuerdo de confidencialidad.</span></label>
+        </fieldset>
+
+        <p class="hint" id="error" role="alert" style="color:#B91C1C;font-size:12px"></p>
+        <button class="btn" type="submit" id="enviar">Quiero mi presupuesto</button>
+        <p class="hint" style="text-align:center;margin-top:8px">🎉 Precio de lanzamiento hasta el 31/03/27 · El presupuesto te llega por mail en minutos.</p>
+      </form>
+    </div>
+    <div id="gracias" class="ok oculto" role="status">
+      <b>¡Listo! Ya recibimos tu pedido.</b>
+      En unos minutos te llega a <span id="gracias-mail"></span> el presupuesto estimado y el plazo de entrega, con un botón para aceptarlo. Si no lo ves, revisá spam o promociones.
+    </div>
+  </div>
+
+  <aside class="visor-card" aria-live="polite">
+    <div class="visor" id="visor">
+      <div class="visor-vacio" id="visor-vacio">
+        <img src="../assets/logo-rindex.png" alt="">
+        <span>Elegí un tipo de informe y te mostramos cómo queda.</span>
+      </div>
+      <img id="visor-img" class="oculto" alt="" draggable="false">
+    </div>
+    <div class="card incluye oculto" id="incluye"></div>
+  </aside>
+</div>
+
+<div class="legal">
+  <div class="box">🔒 <b>Tus datos, protegidos:</b> la documentación se guarda en una carpeta privada que solo ves vos y Rindex, y se borra a los 30 días de entregado el informe. No usamos datos reales en muestras ni publicidad. Los informes no reemplazan la firma de un contador público ni el asesoramiento legal: si tu trámite pide certificación, te lo avisamos.</div>
+</div>
+
+<p class="footnote">¿Preferís hablar primero? Escribinos a <a href="mailto:hola@rindexia.com">hola@rindexia.com</a> · Mirá también las <a href="https://rindexia.com/herramientas/" target="_blank" rel="noopener">herramientas gratis de Rindex</a>.</p>
+
+<script>
+// Dirección del script de Google (Implementar → Aplicación web). Se completa al instalar.
+var SCRIPT_URL = '';
+
+var SERVICIOS = [
+  { id:'origen', nombre:'Carpeta de origen de fondos', img:'img/muestra-origen-fondos.jpg',
+    corto:'Para la escribanía o el banco: tus fondos, de dónde vienen y con qué los respaldás.',
+    incluye:['Declaración jurada de origen y licitud de fondos','Composición y recorrido de cada fuente de dinero','Coherencia con tus ingresos','Anexos numerados con índice cruzado'],
+    nota:'No incluye certificación de contador. Si te la piden, te lo cotizamos aparte con un profesional matriculado.',
+    preguntas:[
+      {t:'¿Para qué trámite lo necesitás?', o:['Compra de inmueble','Compra de vehículo','Depósito o transferencia bancaria','Aporte a una sociedad','Otro']},
+      {t:'¿De cuántas fuentes viene el dinero?', o:['Una sola fuente','Dos o tres fuentes','Cuatro o más fuentes'], h:'Ej.: venta de un bien, ahorros de sueldos, herencia, préstamo, venta de cereal.'},
+      {t:'¿Estás adherido/a a Ganancias Simplificado (Inocencia Fiscal)?', o:['No','Sí','No sé']},
+      {t:'¿Te pidieron certificación de contador público?', o:['No','Sí','No sé']}
+    ]},
+  { id:'planilla', nombre:'Planilla de liquidación de intereses y actualización de deudas', img:'img/muestra-planilla-liquidacion.jpg',
+    corto:'Para abogados: capital, intereses con la tasa de la sentencia, pagos parciales y costas.',
+    incluye:['Intereses por período con la serie oficial de tasas','Imputación de pagos parciales','Costas desglosadas: honorarios, IVA, aportes, tasa de justicia','PDF para presentar y Excel con fórmulas'],
+    nota:'Santa Fe y Córdoba. Otras jurisdicciones, a confirmar.',
+    preguntas:[
+      {t:'Tipo de juicio', o:['Ejecutivo / cobro de pesos','Laboral','Honorarios','Otro']},
+      {t:'Jurisdicción', o:['Santa Fe','Córdoba','Otra']},
+      {t:'¿Hubo pagos parciales?', o:['No','Entre 1 y 3 pagos','4 pagos o más']},
+      {t:'¿Cuántas tasas o tramos distintos fija la sentencia?', o:['Una sola tasa','Dos tramos','Tres o más, o no estoy seguro']}
+    ]},
+  { id:'flujo', nombre:'Flujo de fondos proyectado para bancos', img:'img/muestra-flujo-fondos.jpg',
+    corto:'Para pedir un crédito: cuánto entra, cuánto sale y si alcanza para la cuota, mes a mes.',
+    incluye:['Proyección mensual por todo el plazo del crédito','Impuestos, deudas vigentes y cuota desglosada','Cobertura de la cuota y escenario pesimista','Supuestos explicados y espacio para la firma'],
+    nota:'No incluye estados contables ni manifestación de bienes certificada.',
+    preguntas:[
+      {t:'¿Para qué es la proyección?', o:['Pedido de crédito bancario','Aval de una SGR','Presentar a socios o inversores','Uso interno']},
+      {t:'¿A cuántos meses es el crédito o la proyección?', o:['Hasta 12 meses','De 13 a 24 meses','Más de 24 meses']},
+      {t:'¿Tenés datos históricos de ventas y gastos?', o:['Sí, ordenados','Algunos, incompletos','No']}
+    ]},
+  { id:'gestion', nombre:'Informe de gestión mensual', img:'img/muestra-informe-gestion.jpg',
+    corto:'Para dueños y socios: los números clave del mes, con gráficos y conclusiones.',
+    incluye:['Ventas, margen, cobranza y caja del mes','Comparación con el mes anterior y con el año pasado','Crecimiento real, descontada la inflación','Conclusiones concretas para decidir'],
+    nota:'Podés pedirlo una vez o todos los meses.',
+    preguntas:[
+      {t:'¿Cuántas áreas querés que incluya?', o:['Una','Dos','Tres o más'], h:'Por ejemplo: ventas, cobranza, stock, gastos.'},
+      {t:'¿Cuántos movimientos tienen por mes, aproximadamente?', o:['Hasta 500','Entre 500 y 5.000','Más de 5.000']},
+      {t:'¿Con qué frecuencia?', o:['Un único informe','Todos los meses (abono)']}
+    ]}
+];
+var COMUNES = [
+  {t:'¿En qué formato tenés la información?', o:['Excel o CSV','Se exporta del sistema','PDF','Papel o fotos']},
+  {t:'¿Para cuándo lo necesitás?', o:['Plazo normal','Urgente']}
+];
+
+function $(id){return document.getElementById(id);}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function bloqueo(e){e.preventDefault();}
+
+function chips(q, idx, grupo){
+  var name = grupo + idx;
+  var h = '<label id="l-'+name+'">'+esc(q.t)+'</label>';
+  if (q.h) h += '<p class="hint">'+esc(q.h)+'</p>';
+  h += '<div class="chips" role="radiogroup" aria-labelledby="l-'+name+'">';
+  q.o.forEach(function(op,i){
+    h += '<label><input type="radio" name="'+name+'" value="'+esc(op)+'" data-t="'+esc(q.t)+'"'+(i===0?' required':'')+'><span>'+esc(op)+'</span></label>';
+  });
+  return h + '</div>';
+}
+
+// Galería
+var gal = $('galeria');
+SERVICIOS.forEach(function(s){
+  var b = document.createElement('button');
+  b.type = 'button'; b.className = 'muestra'; b.dataset.id = s.id;
+  b.innerHTML = '<div class="thumb"><img src="'+s.img+'" alt="Muestra: '+esc(s.nombre)+'" draggable="false" loading="lazy"></div>'+
+    '<div class="t">'+esc(s.nombre)+'</div><div class="d">'+esc(s.corto)+'</div>';
+  b.addEventListener('click', function(){ $('servicio').value = s.id; elegir(s.id); $('pedido').scrollIntoView({behavior:'smooth'}); });
+  gal.appendChild(b);
+  var o = document.createElement('option'); o.value = s.id; o.textContent = s.nombre; $('servicio').appendChild(o);
+});
+$('comunes').innerHTML = COMUNES.map(function(q,i){return chips(q,i,'c');}).join('');
+['contextmenu','dragstart'].forEach(function(ev){ document.querySelectorAll('.thumb, .visor').forEach(function(el){ el.addEventListener(ev, bloqueo); }); });
+
+function elegir(id){
+  var s = SERVICIOS.find(function(x){return x.id===id;});
+  document.querySelectorAll('.muestra').forEach(function(m){ m.classList.toggle('activa', m.dataset.id===id); });
+  if (!s){
+    $('mini').classList.add('oculto'); $('preguntas').innerHTML=''; $('fs-comunes').classList.add('oculto'); $('incluye').classList.add('oculto');
+    $('visor-img').classList.add('oculto'); $('visor-vacio').classList.remove('oculto');
+    $('servicio-desc').textContent='Al elegirlo vas a ver a la derecha una muestra de cómo queda.'; return;
+  }
+  $('servicio-desc').textContent = s.corto;
+  $('preguntas').innerHTML = s.preguntas.map(function(q,i){return chips(q,i,'p');}).join('');
+  $('fs-comunes').classList.remove('oculto');
+  var img = $('visor-img'); img.src = s.img; img.alt = 'Muestra: ' + s.nombre;
+  img.classList.remove('oculto'); $('visor-vacio').classList.add('oculto');
+  $('incluye').innerHTML = '<h3>Qué incluye</h3><ul>' + s.incluye.map(function(x){return '<li>'+esc(x)+'</li>';}).join('') +
+    '</ul><p class="hint">'+esc(s.nota)+'</p><span class="precio">Precio de lanzamiento hasta el 31/03/27</span>';
+  $('incluye').classList.remove('oculto');
+  $('mini-img').src = s.img; $('mini-img').alt = 'Muestra: ' + s.nombre; $('mini-txt').textContent = 'Así queda tu ' + s.nombre.toLowerCase() + '. Abajo del formulario ves qué incluye.'; $('mini').classList.remove('oculto');
+}
+$('servicio').addEventListener('change', function(){ elegir(this.value); });
+
+$('form').addEventListener('submit', function(e){
+  e.preventDefault();
+  var err = $('error'); err.textContent = '';
+  var s = SERVICIOS.find(function(x){return x.id===$('servicio').value;});
+  if (!s){ err.textContent = 'Elegí el tipo de informe.'; $('servicio').focus(); return; }
+  var resp = {}, falta = null;
+  s.preguntas.concat(COMUNES).forEach(function(q){
+    var marcada = document.querySelector('input[type=radio][data-t="'+q.t.replace(/"/g,'\\"')+'"]:checked');
+    if (marcada) resp[q.t] = marcada.value; else if (!falta) falta = q.t;
+  });
+  if (falta){ err.textContent = 'Falta responder: ' + falta; return; }
+  var nombre = $('nombre').value.trim(), email = $('email').value.trim();
+  if (!nombre){ err.textContent = 'Completá tu nombre.'; $('nombre').focus(); return; }
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){ err.textContent = 'Revisá el mail: ahí te llega el presupuesto.'; $('email').focus(); return; }
+  if (!$('acepto').checked){ err.textContent = 'Marcá la casilla de uso de datos para continuar.'; return; }
+  var datos = { servicio:s.nombre, nombre:nombre, empresa:$('empresa').value.trim(), email:email,
+    whatsapp:$('whatsapp').value.trim(), obs:$('obs').value.trim(), respuestas:resp };
+  var btn = $('enviar'); btn.disabled = true; btn.textContent = 'Enviando…';
+  var listo = function(){ $('gracias-mail').textContent = email; $('form-zona').classList.add('oculto'); $('gracias').classList.remove('oculto'); };
+  if (!SCRIPT_URL){ setTimeout(listo, 600); return; } // vista previa sin conexión
+  fetch(SCRIPT_URL, { method:'POST', mode:'no-cors', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify(datos) })
+    .then(listo)
+    .catch(function(){ btn.disabled=false; btn.textContent='Quiero mi presupuesto'; err.textContent='No se pudo enviar. Probá de nuevo o escribinos a hola@rindexia.com.'; });
+});
+</script>
+<script src="../assets/rindex-share.js?v=2" defer></script>
+
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "c52853c676a74cb69406e268342b1155"}'></script><!-- End Cloudflare Web Analytics -->
+<!-- GoatCounter (privado: solo cuenta visitas y usos, no guarda datos cargados) -->
+<script data-goatcounter="https://rindex.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script>
+(function(){
+  var nombres={'':'Inicio / Liquidador','convertidor':'Conversor','calculadora-sueldo':'Calculadora de Sueldo','control-costos':'Gestión de Costos','monotributo':'Monotributo','despidos':'Indemnización','vencimientos':'Vencimientos','aguinaldo':'Aguinaldo','informes':'Informes a medida'};
+  var seg=(location.pathname.replace(/^\/rindex-herramientas\/?/,'').split('/')[0]||'');
+  var tool=nombres[seg]||seg||'Inicio';
+  function send(nombre){
+    var p='uso/'+tool+' · '+nombre;
+    var go=function(){try{window.goatcounter.count({path:p,title:p,event:true});}catch(e){}};
+    if(window.goatcounter&&window.goatcounter.count)go();else setTimeout(function(){if(window.goatcounter&&window.goatcounter.count)go();},1500);
+  }
+  var usado=false;
+  function marcarUso(e){
+    var t=e.target;if(!t||!t.tagName)return;
+    if(t.type==='file'){send('subió archivo');}
+    if(!usado&&/^(INPUT|SELECT|TEXTAREA)$/.test(t.tagName)){usado=true;send('usó la herramienta');}
+  }
+  document.addEventListener('change',marcarUso,true);
+  document.addEventListener('input',marcarUso,true);
+  document.addEventListener('click',function(e){
+    var b=e.target&&e.target.closest&&e.target.closest('button,a.btn,input[type=submit],input[type=button]');
+    if(!b)return;
+    var txt=(b.innerText||b.value||b.getAttribute('aria-label')||'').replace(/\s+/g,' ').trim().slice(0,40);
+    if(!txt||/^[×✕x]$/i.test(txt))return;
+    send('botón: '+txt);
+  },true);
+})();
+</script>
+<!-- Fin GoatCounter -->
+
+</body>
+</html>
