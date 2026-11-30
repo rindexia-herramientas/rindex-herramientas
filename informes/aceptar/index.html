@@ -44,7 +44,7 @@ function listo(){caja.innerHTML='<div class="ok"><b>¡Listo, gracias por confirm
 if (!c || !e || !t) {
   msg('Este link no es válido. Usá el botón del mail del presupuesto o escribinos a <b>hola@rindexia.com</b>.');
 } else {
-  fetch(SCRIPT_URL + '?accion=datos&c=' + encodeURIComponent(c) + '&e=' + encodeURIComponent(e) + '&t=' + encodeURIComponent(t), {credentials:'omit'})
+  fetch(SCRIPT_URL + '?accion=datos&cod=' + encodeURIComponent(c) + '&mail=' + encodeURIComponent(e) + '&tk=' + encodeURIComponent(t), {credentials:'omit'})
     .then(function(r){return r.json();})
     .then(function(d){
       if (!d.ok) { msg(d.motivo === 'link' ? 'Este link no es válido. Usá el botón del mail del presupuesto.' :
