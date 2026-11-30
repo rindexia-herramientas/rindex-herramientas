@@ -1313,18 +1313,18 @@
       "sicore": "2026-10-26",
       "cargas_sociales": "2026-10-06"
     },
-    "ultimo_chequeo_automatico": "2026-11-23",
+    "ultimo_chequeo_automatico": "2026-11-30",
     "hash_conocidos": {
-      "iibb_tucuman": "bd3024420cde502c4f48e772df1a1516e6c2574542f7e00ae45d8f5f263f679c"
+      "iibb_tucuman": "c54c5c33a7af43df01260edcdb70dc4d50e638a69edc140ae2916cfe001d9729"
     },
     "pendiente_revision": {
-      "detectado": "2026-11-02",
+      "detectado": "2026-11-30",
       "cambios": [
         {
           "pagina": "iibb_tucuman",
           "url": "https://www.rentastucuman.gob.ar/nomina/rentastuc2/nwx1ut2pa3lo/vencimientomensual.pdf",
           "modified_anterior": null,
-          "modified_nuevo": "2026-11-02",
+          "modified_nuevo": "2026-11-30",
           "tiene_anio_siguiente": false
         }
       ],
