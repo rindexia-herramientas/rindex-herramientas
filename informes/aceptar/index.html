@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Aceptación de presupuesto — Rindex</title>
+<link rel="icon" href="../../assets/logo-rindex.png">
+<style>
+body{margin:0;background:#F5F3FC;font-family:"Poppins","Segoe UI",Arial,sans-serif;color:#241E3D}
+.top{background:#1B1740;background-image:radial-gradient(circle at 15% 20%,rgba(124,58,237,.45),transparent 45%),radial-gradient(circle at 85% 80%,rgba(236,72,153,.35),transparent 50%);color:#fff;padding:20px}
+.top .w{max-width:640px;margin:0 auto;display:flex;align-items:center;gap:14px}
+.top img{width:48px;height:48px;border-radius:50%;box-shadow:0 0 0 3px rgba(255,255,255,.15)}
+.top small{display:block;color:#CBB9FF;font-size:12px}.top h1{margin:2px 0 0;font-size:21px}
+.c{max-width:640px;margin:18px auto;background:#fff;border:1px solid #E4DEF7;border-radius:16px;padding:20px;box-sizing:border-box}
+@media(max-width:680px){.c{margin:14px 12px}}
+table{width:100%;border-collapse:collapse;font-size:14px}td{padding:9px 6px;border-bottom:1px solid #EEE9FA;vertical-align:top}td:first-child{color:#6B6484;width:38%}
+.lz{display:inline-block;margin-top:12px;background:#F1EBFF;color:#7C3AED;font-weight:700;font-size:12px;border-radius:999px;padding:5px 12px}
+h2{font-size:15px;color:#1B1740;margin:18px 0 6px}.n{font-size:13px;line-height:1.5;color:#3F4752;margin:0}
+.acu{max-height:200px;overflow:auto;white-space:pre-line;font-size:12px;line-height:1.5;color:#3F4752;background:#FBFAFF;border:1px solid #E4DEF7;border-radius:10px;padding:12px}
+label{display:flex;gap:8px;align-items:flex-start;font-size:13.5px;margin-top:12px;line-height:1.45;cursor:pointer}
+input{margin-top:3px;accent-color:#7C3AED;width:17px;height:17px;flex:none}
+button{width:100%;margin-top:16px;border:0;border-radius:11px;padding:14px;font:700 15px inherit;font-family:inherit;color:#fff;background:linear-gradient(120deg,#7C3AED,#C026D3 55%,#EC4899);cursor:pointer;box-shadow:0 8px 20px rgba(124,58,237,.28)}
+button[disabled]{opacity:.5;cursor:default;box-shadow:none}
+.ok{background:#E9FBEF;border:1px solid #B7EDC7;color:#166534;border-radius:12px;padding:16px;font-size:14px;line-height:1.55}
+.msg{text-align:center;color:#6B6484;font-size:14px;padding:30px 10px;line-height:1.5}
+.err{color:#B91C1C;font-size:13px;margin-top:10px}
+</style>
+</head>
+<body>
+<div class="top"><div class="w"><img src="../../assets/logo-rindex.png" alt="Rindex"><div><small>Rindex · Informes a medida</small><h1>Aceptación de presupuesto</h1></div></div></div>
+<div class="c" id="caja"><div class="msg">Cargando tu presupuesto…</div></div>
+
+<script>
+{
+var SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyVSeJ_ILqvN6by8OFpbw_Ko84Kt_iU81jRpWPla10nQPeWQ_oHBFV7y9lAB7tfh98Z/exec';
+var caja = document.getElementById('caja');
+var q = new URLSearchParams(location.search);
+var c = q.get('c') || '', e = q.get('e') || '', t = q.get('t') || '';
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(x){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x];});}
+function msg(html){caja.innerHTML='<div class="msg">'+html+'</div>';}
+function listo(){caja.innerHTML='<div class="ok"><b>¡Listo, gracias por confirmar!</b><br>Te llegó un mail con la carpeta privada y la lista de documentación a enviar. Si no lo ves, revisá spam o promociones.</div>';}
+
+if (!c || !e || !t) {
+  msg('Este link no es válido. Usá el botón del mail del presupuesto o escribinos a <b>hola@rindexia.com</b>.');
+} else {
+  fetch(SCRIPT_URL + '?accion=datos&c=' + encodeURIComponent(c) + '&e=' + encodeURIComponent(e) + '&t=' + encodeURIComponent(t), {credentials:'omit'})
+    .then(function(r){return r.json();})
+    .then(function(d){
+      if (!d.ok) { msg(d.motivo === 'link' ? 'Este link no es válido. Usá el botón del mail del presupuesto.' :
+        'No encontramos tu pedido. Escribinos a <b>hola@rindexia.com</b> con el código ' + esc(c) + '.'); return; }
+      if (d.aceptado) { msg('<b>Ya aceptaste este presupuesto.</b><br>Revisá tu mail: ahí están la carpeta privada y la lista de documentación.'); return; }
+      caja.innerHTML =
+        '<table><tr><td>Servicio</td><td><b>'+esc(d.servicio)+'</b></td></tr><tr><td>Presupuesto estimado</td><td><b>'+esc(d.importe)+'</b></td></tr>'+
+        '<tr><td>Plazo de entrega</td><td>'+esc(d.plazo)+'</td></tr><tr><td>Código</td><td>'+esc(d.codigo)+'</td></tr></table>'+
+        (d.lanzamiento ? '<span class="lz">Precio de lanzamiento vigente hasta el '+esc(d.lanzamiento)+'</span>' : '')+
+        '<h2>Condiciones</h2><p class="n">El importe es estimado. El precio final y la forma de pago se confirman al revisar la documentación, antes de empezar a trabajar. El plazo corre desde que la documentación está completa.</p>'+
+        '<h2>Acuerdo de confidencialidad</h2><div class="acu">'+esc(d.acuerdo)+'</div>'+
+        '<label><input type="checkbox" id="a1"> Acepto el presupuesto estimado y estas condiciones.</label>'+
+        '<label><input type="checkbox" id="a2"> Leí y acepto el acuerdo de confidencialidad.</label>'+
+        '<button id="b" type="button" disabled>Aceptar presupuesto</button><div class="err" id="err" role="alert"></div>';
+      var a1=document.getElementById('a1'), a2=document.getElementById('a2'), b=document.getElementById('b'), err=document.getElementById('err');
+      function chk(){ b.disabled = !(a1.checked && a2.checked); }
+      a1.addEventListener('change', chk); a2.addEventListener('change', chk);
+      b.addEventListener('click', function(){
+        b.disabled = true; b.textContent = 'Enviando…'; err.textContent = '';
+        fetch(SCRIPT_URL, {method:'POST', credentials:'omit', headers:{'Content-Type':'text/plain;charset=utf-8'},
+          body: JSON.stringify({accion:'aceptar', c:c, e:e, t:t})})
+          .then(function(r){return r.json();})
+          .then(function(r){
+            if (r.resultado === 'ok' || r.resultado === 'ya') { listo(); return; }
+            err.textContent = 'No pudimos validar tu pedido. Escribinos a hola@rindexia.com y lo resolvemos.';
+            b.textContent = 'Aceptar presupuesto'; chk();
+          })
+          .catch(function(){ err.textContent = 'Hubo un error de conexión. Probá de nuevo en un minuto.'; b.textContent = 'Aceptar presupuesto'; chk(); });
+      });
+    })
+    .catch(function(){ msg('No pudimos cargar tu presupuesto. Probá de nuevo en un minuto o escribinos a <b>hola@rindexia.com</b>.'); });
+}
+}
+</script>
+</body>
+</html>
