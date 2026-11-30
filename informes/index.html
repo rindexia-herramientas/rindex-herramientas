@@ -105,6 +105,15 @@ select#servicio{font-weight:600;color:var(--navy);border-color:var(--violet-soft
 
 .ok{background:#E9FBEF;border:1px solid #B7EDC7;border-radius:14px;padding:18px;color:#166534;font-size:13.5px;line-height:1.55;}
 .ok b{display:block;font-size:16px;margin-bottom:4px;}
+.presu table{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:6px}
+.presu td{padding:9px 6px;border-bottom:1px solid #EEE9FA;vertical-align:top}.presu td:first-child{color:var(--text-soft);width:40%}
+.monto{font-size:22px;font-weight:800;color:var(--violet)}
+.aviso{background:#FFF7E6;border-left:4px solid #F0A500;border-radius:8px;padding:9px 12px;font-size:12px;margin-top:10px;line-height:1.45}
+details.acu{margin-top:10px;font-size:11.5px;color:var(--text-soft)}details.acu summary{cursor:pointer;color:var(--violet);font-weight:600}
+details.acu div{white-space:pre-line;max-height:180px;overflow:auto;background:#FBFAFF;border:1px solid var(--line);border-radius:10px;padding:10px;margin-top:6px;line-height:1.5}
+.btn2{display:block;text-align:center;text-decoration:none;width:100%;margin-top:10px;border:1px solid var(--violet-soft);border-radius:11px;padding:11px 14px;font-family:inherit;font-size:13px;font-weight:600;color:var(--violet);background:#fff;cursor:pointer}
+a.btn{display:block;text-align:center;text-decoration:none;box-sizing:border-box}
+.docs{font-size:12.5px;line-height:1.5;padding-left:18px;margin:6px 0 0}.docs li{margin-bottom:4px}
 .legal{max-width:1100px;margin:18px auto 0;padding:0 18px;}
 .legal .box{background:#FFF7DA;border:1px solid #F3DE9E;border-radius:12px;padding:12px 16px;font-size:11.5px;color:#7A4E00;line-height:1.5;}
 .footnote{font-size:10.5px;color:var(--text-soft);text-align:center;margin-top:22px;line-height:1.5;}
@@ -127,8 +136,8 @@ select#servicio{font-weight:600;color:var(--navy);border-color:var(--violet-soft
   </div>
   <div class="pasos">
     <div class="paso"><span class="n">1</span><b>Contanos qué necesitás</b>Completás el formulario de abajo. Sin mandar documentos todavía.</div>
-    <div class="paso"><span class="n">2</span><b>Recibís el presupuesto</b>Te llega por mail el precio estimado y el plazo de entrega.</div>
-    <div class="paso"><span class="n">3</span><b>Aceptás y mandás la info</b>Aceptás el acuerdo de confidencialidad y subís todo a una carpeta privada.</div>
+    <div class="paso"><span class="n">2</span><b>Ves el presupuesto</b>El precio y el plazo aparecen en pantalla al instante.</div>
+    <div class="paso"><span class="n">3</span><b>Mandás la info</b>Si te sirve, nos mandás los archivos por mail. Sin registrarte en nada.</div>
     <div class="paso"><span class="n">4</span><b>Te entregamos el informe</b>En PDF listo para presentar, y en Excel cuando corresponde.</div>
   </div>
 </header>
@@ -164,20 +173,22 @@ select#servicio{font-weight:600;color:var(--navy);border-color:var(--violet-soft
             <div><label for="empresa">Empresa o estudio <span class="opc">(opcional)</span></label><input type="text" id="empresa" name="empresa" autocomplete="organization"></div>
           </div>
           <div class="row2">
-            <div><label for="email">Email</label><input type="email" id="email" name="email" autocomplete="email" required><p class="hint">Ahí te llega el presupuesto.</p></div>
+            <div><label for="email">Email</label><input type="email" id="email" name="email" autocomplete="email" required><p class="hint">Te mandamos también una copia del presupuesto.</p></div>
             <div><label for="whatsapp">WhatsApp <span class="opc">(opcional)</span></label><input type="tel" id="whatsapp" name="whatsapp" autocomplete="tel"></div>
           </div>
           <label class="check"><input type="checkbox" id="acepto" required> <span>Acepto que Rindex use estos datos solo para responder mi consulta. La documentación se pide recién si acepto el presupuesto, con un acuerdo de confidencialidad.</span></label>
         </fieldset>
 
         <p class="hint" id="error" role="alert" style="color:#B91C1C;font-size:12px"></p>
-        <button class="btn" type="submit" id="enviar">Quiero mi presupuesto</button>
-        <p class="hint" style="text-align:center;margin-top:8px">🎉 Precio de lanzamiento hasta el 31/03/27 · El presupuesto te llega por mail en minutos.</p>
+        <button class="btn" type="submit" id="enviar">Ver presupuesto</button>
+        <p class="hint" style="text-align:center;margin-top:8px">🎉 Precio de lanzamiento hasta el 31/03/27 · Ves el precio al instante, sin compromiso.</p>
       </form>
     </div>
+    <div id="paso-presu" class="presu oculto" aria-live="polite"></div>
+    <div id="paso-docs" class="oculto" aria-live="polite"></div>
     <div id="gracias" class="ok oculto" role="status">
       <b>¡Listo! Ya recibimos tu pedido.</b>
-      En unos minutos te llega a <span id="gracias-mail"></span> el presupuesto estimado y el plazo de entrega, con un botón para aceptarlo. Si no lo ves, revisá spam o promociones.
+      Te llega a <span id="gracias-mail"></span> el presupuesto con el precio y el plazo de entrega. Si no lo ves, revisá spam o promociones.
     </div>
   </div>
 
@@ -289,6 +300,51 @@ function elegir(id){
 }
 $('servicio').addEventListener('change', function(){ elegir(this.value); });
 
+function arriba(){ var el=$('pedido'); if (el && el.scrollIntoView) el.scrollIntoView({behavior:'smooth', block:'start'}); }
+function mostrarPresupuesto(d){
+  var z = $('paso-presu');
+  z.innerHTML = '<h2>Tu presupuesto</h2><p class="sub">Código '+esc(d.codigo)+' · Te mandamos una copia a '+esc(d.email)+'</p>'+
+    '<table><tr><td>Servicio</td><td><b>'+esc(d.servicio)+'</b></td></tr>'+
+    '<tr><td>Precio estimado</td><td><span class="monto">'+esc(d.importe)+'</span></td></tr>'+
+    '<tr><td>Plazo de entrega</td><td>'+esc(d.plazo)+'</td></tr>'+
+    '<tr><td>Válido hasta</td><td>'+esc(d.vence)+'</td></tr></table>'+
+    (d.lanzamiento ? '<span class="precio">🎉 Precio de lanzamiento hasta el '+esc(d.lanzamiento)+'</span>' : '')+
+    (d.avisos && d.avisos.length ? '<div class="aviso">'+d.avisos.map(esc).join('<br>')+'</div>' : '')+
+    '<p class="hint" style="margin-top:12px">El precio final se confirma al revisar tus archivos, antes de empezar. No pagás nada hasta entonces.</p>'+
+    '<label class="check" style="margin-top:14px"><input type="checkbox" id="acepta"> <span>Acepto el presupuesto y el acuerdo de confidencialidad: tus datos se usan solo para tu informe y se borran a los 30 días de entregado.</span></label>'+
+    '<details class="acu"><summary>Leer el acuerdo completo</summary><div>'+esc(d.acuerdo)+'</div></details>'+
+    '<button class="btn" type="button" id="siguiente" disabled>Siguiente</button>'+
+    '<p class="hint" id="err2" role="alert" style="color:#B91C1C;font-size:12px"></p>';
+  $('form-zona').classList.add('oculto'); z.classList.remove('oculto'); arriba();
+  var chk=$('acepta'), sig=$('siguiente');
+  chk.addEventListener('change', function(){ sig.disabled = !chk.checked; });
+  sig.addEventListener('click', function(){
+    sig.disabled = true; sig.textContent = 'Un momento…'; $('err2').textContent = '';
+    fetch(SCRIPT_URL, {method:'POST', credentials:'omit', headers:{'Content-Type':'text/plain;charset=utf-8'},
+      body: JSON.stringify({accion:'aceptar', c:d.codigo, e:d.email, t:d.firma})})
+      .then(function(r){ return r.json(); })
+      .then(function(r){
+        if (r.resultado === 'ok' || r.resultado === 'ya') { mostrarDocs(d, r); return; }
+        throw new Error('no');
+      })
+      .catch(function(){ sig.disabled=false; sig.textContent='Siguiente'; $('err2').textContent='No se pudo confirmar. Probá de nuevo o escribinos a hola@rindexia.com.'; });
+  });
+}
+function mostrarDocs(d, r){
+  var docs = (r.documentacion && r.documentacion.length) ? r.documentacion : (d.documentacion || []);
+  var para = r.contacto || d.contacto || 'hola@rindexia.com';
+  var cuerpo = 'Hola, te mando la documentación para el pedido ' + d.codigo + ' (' + d.servicio + ').\n\n' +
+    'Adjunto:\n' + docs.map(function(x){ return '- ' + x; }).join('\n') + '\n\nGracias.';
+  var mailto = 'mailto:' + para + '?subject=' + encodeURIComponent('Documentación ' + d.codigo + ' · ' + d.servicio) + '&body=' + encodeURIComponent(cuerpo);
+  var z = $('paso-docs');
+  z.innerHTML = '<div class="ok" style="margin-bottom:14px"><b>¡Listo! Tu pedido quedó confirmado.</b>Ahora mandanos los archivos y empezamos.</div>'+
+    '<h2>Qué necesitamos</h2><ul class="docs">' + docs.map(function(x){ return '<li>'+esc(x)+'</li>'; }).join('') + '</ul>'+
+    '<a class="btn" href="'+mailto+'">✉️ Enviar los archivos por mail</a>'+
+    '<p class="hint" style="text-align:center">Se abre tu correo con el mail listo: adjuntá los archivos y tocá Enviar. O escribí a <b>'+esc(para)+'</b> con el asunto <b>'+esc(d.codigo)+'</b>.</p>'+
+    (r.carpeta ? '<a class="btn2" href="'+esc(r.carpeta)+'" target="_blank" rel="noopener">📁 ¿Archivos muy pesados? Subilos a tu carpeta privada de Drive</a>'+
+      '<p class="hint" style="text-align:center">Para la carpeta tenés que entrar con una cuenta de Google de '+esc(d.email)+'.</p>' : '');
+  $('paso-presu').classList.add('oculto'); z.classList.remove('oculto'); arriba();
+}
 $('form').addEventListener('submit', function(e){
   e.preventDefault();
   var err = $('error'); err.textContent = '';
@@ -316,9 +372,14 @@ $('form').addEventListener('submit', function(e){
     err.style.color = '#166534'; err.textContent = 'Se abrió tu mail con el pedido listo: tocá Enviar y te respondemos con el presupuesto.';
     return;
   }
-  fetch(SCRIPT_URL, { method:'POST', mode:'no-cors', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify(datos) })
-    .then(listo)
-    .catch(function(){ btn.disabled=false; btn.textContent='Quiero mi presupuesto'; err.textContent='No se pudo enviar. Probá de nuevo o escribinos a hola@rindexia.com.'; });
+  fetch(SCRIPT_URL, { method:'POST', credentials:'omit', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify(datos) })
+    .then(function(r){ return r.json(); })
+    .then(function(d){
+      if (!d.ok) throw new Error(d.error || 'error');
+      if (d.manual || !d.importe) { listo(); return; }
+      mostrarPresupuesto(d);
+    })
+    .catch(function(){ btn.disabled=false; btn.textContent='Ver presupuesto'; err.textContent='No se pudo calcular el presupuesto. Probá de nuevo o escribinos a hola@rindexia.com.'; });
 });
 </script>
 <script src="../assets/rindex-share.js?v=2" defer></script>
