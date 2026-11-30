@@ -133,12 +133,6 @@ select#servicio{font-weight:600;color:var(--navy);border-color:var(--violet-soft
   </div>
 </header>
 
-<section class="seccion" aria-labelledby="t-muestras">
-  <h2 id="t-muestras">Así quedan los informes</h2>
-  <p class="sub">Muestras con datos inventados. Tocá una para elegirla en el formulario.</p>
-  <div class="galeria" id="galeria"></div>
-</section>
-
 <div class="wrap" id="pedido">
   <div class="card">
     <div id="form-zona">
@@ -269,15 +263,8 @@ function chips(q, idx, grupo){
   return h + '</div>';
 }
 
-// Galería
-var gal = $('galeria');
+// Opciones del tipo de informe
 SERVICIOS.forEach(function(s){
-  var b = document.createElement('button');
-  b.type = 'button'; b.className = 'muestra'; b.dataset.id = s.id;
-  b.innerHTML = '<div class="thumb"><img src="'+s.img+'" alt="Muestra: '+esc(s.nombre)+'" draggable="false" loading="lazy"></div>'+
-    '<div class="t">'+esc(s.nombre)+'</div><div class="d">'+esc(s.corto)+'</div>';
-  b.addEventListener('click', function(){ $('servicio').value = s.id; elegir(s.id); $('pedido').scrollIntoView({behavior:'smooth'}); });
-  gal.appendChild(b);
   var o = document.createElement('option'); o.value = s.id; o.textContent = s.nombre; $('servicio').appendChild(o);
 });
 $('comunes').innerHTML = COMUNES.map(function(q,i){return chips(q,i,'c');}).join('');
@@ -285,7 +272,6 @@ $('comunes').innerHTML = COMUNES.map(function(q,i){return chips(q,i,'c');}).join
 
 function elegir(id){
   var s = SERVICIOS.find(function(x){return x.id===id;});
-  document.querySelectorAll('.muestra').forEach(function(m){ m.classList.toggle('activa', m.dataset.id===id); });
   if (!s){
     $('mini').classList.add('oculto'); $('preguntas').innerHTML=''; $('fs-comunes').classList.add('oculto'); $('incluye').classList.add('oculto');
     $('visor-img').classList.add('oculto'); $('visor-vacio').classList.remove('oculto');
