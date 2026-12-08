@@ -178,7 +178,9 @@ const APO={"2026-11":{
  menor:[[2084.85,0,8138.91],[3863.30,0,11840.02],[25694.55,0,17201.29]],
  jub:[[0,729.90,8138.91],[0,1459.48,11840.02],[0,2128.79,17201.29]]}};
 const ZONA=0.31, REFORMA=new Date(2026,2,6);
-const PRECIO=1500; // precio del PDF (a definir)
+let PRECIO=1500; // se actualiza con el precio vigente del servidor de cobro
+const API="https://rindex-pagos.rindexia.workers.dev";
+fetch(API+"/precio").then(r=>r.json()).then(d=>{if(d&&d.precio>0)PRECIO=d.precio}).catch(()=>{});
 const CATN={gen:"Tareas generales",cui:"Cuidado de personas",esp:"Tareas específicas",cas:"Casero/a",sup:"Supervisor/a"};
 const CONDN={mayor:"Mayor de 18 años",menor:"16 o 17 años",jub:"Jubilada"};
 let DOC=null;
@@ -342,7 +344,7 @@ function render(){
   on("desc","change",e=>{st.desc=e.target.checked;render()});
   on("incPre","change",e=>{st.incPre=e.target.checked;render()});
 }
-// ===== Descarga en PDF (pago simulado en esta vista previa) =====
+// ===== Descarga en PDF con cobro por Mercado Pago =====
 const cuitOk=c=>{c=String(c).replace(/\D/g,"");if(c.length!==11)return false;const m=[5,4,3,2,7,6,5,4,3,2];let t=0;for(let i=0;i<10;i++)t+=+c[i]*m[i];let v=11-t%11;if(v===11)v=0;if(v===10)v=9;return v===+c[10]};
 const fmtCuit=c=>{c=String(c).replace(/\D/g,"");return c.length===11?`${c.slice(0,2)}-${c.slice(2,10)}-${c[10]}`:c};
 const ov=$("ov"),md=$("md");
@@ -362,7 +364,7 @@ function paso1(){
     <label for="tc">Trabajadora: CUIL</label><input id="tc" inputmode="numeric" placeholder="27-12345678-9" value="${esc(datos.tc)}"><div class="err" id="etc"></div>
   </div>
   <div class="acc"><button class="b2" id="cancel">Cancelar</button><button class="b1" id="pagar">Pagar con Mercado Pago</button></div>
-  <p class="sim">Vista previa: el pago está simulado, no se cobra nada.</p>`;
+  <p class="sim" id="msgPago">Vas a pagar en la página segura de Mercado Pago y volvés acá para descargar el PDF.</p>`;
   $("conD").onchange=e=>{datos.con=e.target.checked;$("camp").classList.toggle("on",datos.con)};
   $("cancel").onclick=cerrar;
   $("pagar").onclick=()=>{
@@ -375,10 +377,53 @@ function paso1(){
     paso2();
   };
 }
-function paso2(){
-  md.innerHTML=`<h3 id="mdT">Mercado Pago</h3><p class="muted">Acá se abriría la pantalla de pago de Mercado Pago para abonar ${money(PRECIO)}.</p>
-  <div class="acc"><button class="b2" id="volver">Volver</button><button class="b1" id="aprob">Simular pago aprobado</button></div>`;
-  $("volver").onclick=paso1;$("aprob").onclick=paso3;
+const CLAVE="rindexDomPdf";
+const inputsIds=["cat","hs","dias","ing","mes","cond","zona"];
+function guardar(ref){
+  const v={};inputsIds.forEach(id=>{const el=$(id);v[id]=el.type==="checkbox"?el.checked:el.value});
+  try{localStorage.setItem(CLAVE,JSON.stringify({v,st,datos,ref,t:Date.now()}))}catch(e){}
+}
+function recuperar(){
+  let g=null;try{g=JSON.parse(localStorage.getItem(CLAVE)||"null")}catch(e){}
+  if(!g)return null;
+  inputsIds.forEach(id=>{const el=$(id);if(el&&id in g.v){if(el.type==="checkbox")el.checked=g.v[id];else el.value=g.v[id]}});
+  Object.assign(st,g.st);Object.assign(datos,g.datos);
+  [...$("ret").children].forEach(x=>x.classList.toggle("on",x.dataset.v===st.ret));
+  [...$("tabs").children].forEach(x=>x.classList.toggle("on",x.dataset.t===st.tab));
+  return g;
+}
+async function paso2(){
+  md.innerHTML=`<h3 id="mdT">Mercado Pago</h3><p class="muted">Te estamos llevando a Mercado Pago para pagar ${money(PRECIO)}…</p>`;
+  try{
+    const r=await fetch(API+"/crear",{method:"POST",headers:{"Content-Type":"application/json"},body:"{}"});
+    const d=await r.json();
+    if(!r.ok||!d.link)throw new Error(d.error||"error");
+    guardar(d.ref);
+    location.href=d.link;
+  }catch(e){
+    md.innerHTML=`<h3 id="mdT">No se pudo iniciar el pago</h3><p class="muted">Probá de nuevo en unos minutos. No se te cobró nada.</p>
+    <div class="acc"><button class="b2" id="cancel">Cerrar</button><button class="b1" id="otra">Reintentar</button></div>`;
+    $("cancel").onclick=cerrar;$("otra").onclick=paso1;
+  }
+}
+async function vuelta(){
+  const q=new URLSearchParams(location.search),pago=q.get("pago");
+  if(!pago)return;
+  history.replaceState(null,"",location.pathname);
+  const g=recuperar();render();
+  ov.classList.add("on");
+  const fallo=(t,x)=>{md.innerHTML=`<h3 id="mdT">${t}</h3><p class="muted">${x}</p><div class="acc"><button class="b1" id="cancel">Cerrar</button></div>`;$("cancel").onclick=cerrar};
+  if(pago==="pendiente")return fallo("Pago pendiente","Mercado Pago todavía no acreditó el pago. Cuando se acredite, escribinos a rindexia@gmail.com con el número de operación y te mandamos el PDF.");
+  if(pago!=="ok")return fallo("El pago no se completó","No se te cobró nada. Podés intentarlo de nuevo cuando quieras.");
+  md.innerHTML=`<h3 id="mdT">Verificando el pago…</h3><p class="muted">Un momento.</p>`;
+  const id=q.get("payment_id")||q.get("collection_id")||"";
+  try{
+    const d=await (await fetch(API+"/verificar?payment_id="+encodeURIComponent(id))).json();
+    const refOk=!g||!g.ref||!q.get("external_reference")||q.get("external_reference")===g.ref;
+    if(!d.aprobado||!refOk)return fallo("No pudimos confirmar el pago","Si se te cobró, escribinos a rindexia@gmail.com con el número de operación ("+esc(id)+") y te mandamos el PDF.");
+    if(!g)return fallo("Pago aprobado","No encontramos los datos de la liquidación en este navegador. Escribinos a rindexia@gmail.com con el número de operación ("+esc(id)+") y te mandamos el PDF.");
+    paso3();
+  }catch(e){fallo("No pudimos confirmar el pago","Revisá tu conexión y recargá la página. Si se te cobró, escribinos a rindexia@gmail.com con el número de operación ("+esc(id)+").")}
 }
 function hoja(){
   const D=DOC,hoy=new Date(),s=sueldo();
@@ -423,6 +468,7 @@ async function descargar(){
 $("btnPdf").onclick=()=>{paso1();ov.classList.add("on")};
 
 render();
+vuelta();
 }
 </script>
 <style>
