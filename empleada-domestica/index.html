@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora de sueldo - empleada casa particular — Rindex</title>
+<meta name="description" content="Calculá el sueldo de tu empleada de casas particulares: escala vigente, antigüedad, aportes y ART a pagar en ARCA, aguinaldo, vacaciones y liquidación final.">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://herramientas.rindexia.com/empleada-domestica/">
+<meta property="og:title" content="Calculadora de sueldo - empleada casa particular — Rindex">
+<meta property="og:url" content="https://herramientas.rindexia.com/empleada-domestica/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://herramientas.rindexia.com/assets/logo-rindex.png">
+<link rel="icon" href="../assets/logo-rindex.png">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: claro, amable, de contadora que explica fácil
+   IDEA: un recibo de sueldo que se arma solo mientras cargás los datos
+   PICTURE: el recibo en vivo, grande, al lado del formulario
+   COLOUR+TYPE: marca Rindex — navy, violeta, rosa; Poppins títulos, Inter cuerpo
+   LAYOUT: formulario corto a la izquierda, recibo a la derecha; apilado en celular */
+:root{color-scheme:light dark;--bg:light-dark(#f6f5fb,#0f1226);--card:light-dark(#fff,#181c38);--ink:light-dark(#1b1d33,#eceaf8);--mute:light-dark(#5d6080,#a7a9c9);--line:light-dark(#e4e2f0,#2b3058);--navy:#141a3d;--vio:#7b3fe4;--pink:#e2489a;--ok:light-dark(#0f7a4f,#5fd59e);--warn:light-dark(#fff6df,#3a2f12);--warnInk:light-dark(#6b4a00,#f3d58a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;padding-bottom:44px;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Poppins,sans-serif;margin:0;line-height:1.1;text-wrap:balance}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:linear-gradient(120deg,var(--navy) 0%,#2a1f6b 55%,var(--vio) 85%,var(--pink) 130%);color:#fff;padding:22px max(5vw,16px) 26px}
+.brand{display:flex;align-items:center;gap:10px;font:600 15px Poppins;opacity:.95}
+.logo{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--vio),var(--pink));display:grid;place-items:center;font:700 17px Poppins;border:2px solid #ffffff55}
+.top h1{font-size:clamp(26px,4vw,40px);margin-top:14px}
+.top p{margin:8px 0 0;max-width:62ch;color:#dcd7ff}
+.badge{display:inline-block;margin-top:12px;background:#ffffff1f;border:1px solid #ffffff40;border-radius:99px;padding:4px 12px;font-size:13px}
+</style>
+<header class="top">
+  <div class="brand"><img src="../assets/logo-rindex.png" alt="Rindex" style="width:34px;height:34px;border-radius:50%"> Rindex · Herramientas</div>
+  <h1>Calculadora de sueldo - empleada casa particular</h1>
+  <p>Cargá los datos y el recibo se arma solo.</p>
+  <span class="badge" id="vig">Escalas CNTCP Res. 6/2026 y 7/2026 · revisadas cada semana</span>
+</header>
+
+<style>
+.wrap{max-width:1180px;margin:0 auto;padding:24px max(4vw,14px) 48px;display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:22px;align-items:start}
+@media(max-width:860px){.wrap{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.card h2{font-size:19px;margin-bottom:12px}
+label{display:block;font-size:14px;font-weight:600;margin:12px 0 5px}
+select,input[type=number],input[type=date],input[type=month]{width:100%;font:16px Inter,sans-serif;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);min-height:44px}
+select:focus,input:focus,button:focus-visible{outline:3px solid #7b3fe455;outline-offset:1px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.seg button{min-height:44px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;font:600 15px Inter;cursor:pointer}
+.seg button.on{background:var(--vio);border-color:var(--vio);color:#fff}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.chk{display:flex;gap:10px;align-items:center;font-weight:500;margin-top:14px;cursor:pointer}
+.chk input{width:22px;height:22px;accent-color:var(--vio)}
+.help{font-size:13px;color:var(--mute);margin-top:4px}
+</style>
+<main class="wrap">
+<section class="card" aria-labelledby="t1">
+  <h2 id="t1">1. Datos de la empleada</h2>
+  <label for="cat">Tarea que hace</label>
+  <select id="cat">
+    <option value="gen">Limpieza y tareas generales</option>
+    <option value="cui">Cuidado de personas</option>
+    <option value="esp">Tareas específicas (cocinera, etc.)</option>
+    <option value="cas">Casero/a</option>
+    <option value="sup">Supervisor/a</option>
+  </select>
+  <label>¿Duerme en la casa?</label>
+  <div class="seg" id="ret"><button data-v="con" class="on">No (con retiro)</button><button data-v="sin">Sí (sin retiro)</button></div>
+  <label for="cond">Edad y situación de la empleada</label>
+  <select id="cond"><option value="mayor">Mayor de 18 años</option><option value="menor">Tiene 16 o 17 años</option><option value="jub">Es jubilada</option></select>
+  <div class="help">Cambia lo que se paga en ARCA.</div>
+  <div class="row2" id="horasBox">
+    <div><label for="hs">Horas por semana</label><input id="hs" type="number" min="1" max="60" value="20"></div>
+    <div><label for="dias">Días por semana</label><input id="dias" type="number" min="1" max="6" value="5"></div>
+  </div>
+  <div class="help" id="modo"></div>
+  <label for="ing">Fecha de ingreso</label>
+  <input id="ing" type="date" value="2023-03-01">
+  <label for="mes">Mes que liquidás</label>
+  <select id="mes"></select>
+  <div class="help" id="mesHelp"></div>
+  <label class="chk"><input type="checkbox" id="zona"> Trabaja en zona desfavorable (+31%)</label>
+  <div class="help">Patagonia, La Pampa y partido de Patagones.</div>
+</section>
+
+<style>
+.tabs{display:flex;gap:6px;overflow-x:auto;margin:-4px 0 16px;padding-bottom:4px}
+.tabs button{flex:none;min-height:44px;padding:0 16px;border-radius:99px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:600 14px Inter;cursor:pointer}
+.tabs button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+:root[data-theme=dark] .tabs button.on{background:var(--vio);border-color:var(--vio)}
+.rec{border:1px dashed var(--line);border-radius:12px;padding:6px 16px}
+.l{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line)}
+.l:last-child{border-bottom:0}
+.l span:first-child{flex:1}.l span:last-child{flex:none;white-space:nowrap;font-variant-numeric:tabular-nums;text-align:right}
+.l small{display:block;color:var(--mute);font-size:13px}
+.big{margin-top:14px;border-radius:14px;padding:16px 18px;background:linear-gradient(120deg,var(--navy),var(--vio));color:#fff;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.big b{font:700 clamp(26px,4vw,36px) Poppins;white-space:nowrap}
+.sub{margin-top:12px;display:flex;justify-content:space-between;gap:12px;padding:12px 16px;border-radius:12px;border:1px solid var(--line)}
+.sub span:first-child{flex:1}.sub span:last-child{font-weight:600;white-space:nowrap;flex:none}
+.note{margin-top:12px;background:var(--warn);color:var(--warnInk);border-radius:12px;padding:12px 14px;font-size:14px}
+.pre{margin-top:16px;border:2px solid var(--vio);border-radius:14px;padding:14px 16px}
+.pre h3{font-size:16px;margin-bottom:6px}
+.muted{color:var(--mute);font-size:14px}
+.ok{color:var(--ok);font-weight:600}
+</style>
+<section class="card" aria-labelledby="t2">
+  <h2 id="t2">2. Resultado</h2>
+  <div class="tabs" id="tabs">
+    <button data-t="sueldo" class="on">Sueldo del mes</button>
+    <button data-t="sac">Aguinaldo</button>
+    <button data-t="vac">Vacaciones</button>
+    <button data-t="fin">Liquidación final</button>
+  </div>
+  <div id="out"></div>
+  <button id="btnPdf" class="pdfbtn">⬇ Descargar en PDF</button>
+  <p style="margin:18px 0 0;font-size:11.5px;line-height:1.4;color:var(--mute);opacity:.85;text-align:center">Cálculo orientativo. No reemplaza el asesoramiento profesional.</p>
+</section>
+</main>
+
+<style>
+.pdfbtn{display:block;width:100%;margin-top:18px;min-height:48px;border:0;border-radius:12px;background:linear-gradient(120deg,var(--vio),var(--pink));color:#fff;font:600 16px Poppins,sans-serif;cursor:pointer}
+.pdfbtn:hover{filter:brightness(1.07)}
+.ov{position:fixed;inset:0;background:#0b0e22aa;display:none;align-items:flex-start;justify-content:center;padding:4vh 14px;z-index:50;overflow-y:auto}
+.ov.on{display:flex}
+.md{background:var(--card);color:var(--ink);border-radius:18px;width:100%;max-width:460px;padding:22px;box-shadow:0 20px 60px #0006}
+.md.wide{max-width:760px}
+.md h3{font-size:20px;margin-bottom:6px}
+.precio{display:flex;justify-content:space-between;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:12px 0}
+.precio b{font:700 24px Poppins,sans-serif}
+.campos{display:none;margin-top:4px}.campos.on{display:block}
+.campos input{width:100%;font:16px Inter,sans-serif;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);min-height:44px}
+.err{color:#d23a6f;font-size:13px;min-height:16px;margin-top:3px}
+.acc{display:flex;gap:10px;margin-top:16px}
+.acc button{flex:1;min-height:46px;border-radius:12px;font:600 15px Inter,sans-serif;cursor:pointer}
+.b1{border:0;background:#009ee3;color:#fff}.b2{border:1px solid var(--line);background:transparent;color:var(--ink)}
+.sim{font-size:12px;color:var(--mute);text-align:center;margin-top:10px}
+.ok2{display:flex;gap:10px;align-items:center;background:light-dark(#e8f8ef,#12301f);color:var(--ok);border-radius:12px;padding:10px 14px;font-weight:600;margin-bottom:14px}
+/* Vista del PDF */
+.hoja{background:#fff;color:#1b1d33;border-radius:8px;padding:26px 28px;box-shadow:0 2px 14px #0002;font:13px/1.45 Inter,sans-serif}
+.hoja .hd{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-radius:10px;background:linear-gradient(120deg,#141a3d,#2a1f6b 60%,#7b3fe4);color:#fff;font-size:12px}
+.hoja .hd b{font:600 14px Poppins,sans-serif}
+.hoja h4{font:700 18px Poppins,sans-serif;margin:16px 0 2px}
+.hoja .sb{color:#5d6080;font-size:12px;margin-bottom:12px}
+.hoja .dg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:3px 20px;border:1px solid #e4e2f0;border-radius:10px;padding:10px 14px;margin-bottom:12px;font-size:12px}
+.hoja .dg div{display:flex;justify-content:space-between;gap:8px}.hoja .dg span:first-child{color:#5d6080}.hoja .dg span:last-child{text-align:right;font-weight:500}
+@media(max-width:560px){.hoja .dg{grid-template-columns:minmax(0,1fr)}.hoja{padding:18px 14px}}
+.hoja table{width:100%;border-collapse:collapse;margin-bottom:10px}
+.hoja td{padding:6px 6px;border-bottom:1px solid #e4e2f0;vertical-align:top}.hoja td:last-child{text-align:right;white-space:nowrap}
+.hoja td small{display:block;color:#5d6080;font-size:11px}
+.hoja tr.tot td{font-weight:600;border-bottom:1.5px solid #141a3d}.hoja tr.neg td:last-child{color:#b0306f}
+.hoja .nt{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#f3effd;border-left:4px solid #7b3fe4;border-radius:6px;padding:9px 12px;margin:4px 0 12px}
+.hoja .nt b{font:700 17px Poppins,sans-serif;white-space:nowrap}
+.hoja h5{font:600 13px Poppins,sans-serif;margin:6px 0 4px}
+.hoja .fi{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-top:26px}.hoja .fi div{border-top:1px solid #9a9cb5;padding-top:3px;text-align:center;font-size:11px;color:#5d6080}
+.hoja .pie{margin-top:14px;padding-top:6px;border-top:1px solid #e4e2f0;display:flex;justify-content:space-between;gap:10px;font-size:10.5px;color:#8a8ca6;flex-wrap:wrap}
+.hoja .nota{font-size:11px;color:#5d6080}
+</style>
+<div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="mdT"><div class="md" id="md"></div></div>
+
+<script>
+{
+// ===== Base de datos (en la versión final se lee de escalas.json, actualizado cada semana) =====
+// [hora con retiro, hora sin retiro, mes con retiro, mes sin retiro]
+const ESC={
+ "2026-11":{sup:[4923.44,5339.08,614186.76,677369.70],esp:[4695.59,5093.82,574828.75,633158.89],cas:[null,4447.11,null,562284.09],cui:[4447.11,4918.66,562284.09,619810.80],gen:[4170.52,4447.11,511639.37,562284.09]},
+ "2026-12":{sup:[5002.21,5424.50,624013.75,688207.61],esp:[4770.72,5175.33,584026.01,643289.43],cas:[null,4518.27,null,571280.64],cui:[4518.27,4997.36,571280.64,629727.77],gen:[4237.25,4518.27,519825.60,571280.64]}
+};
+// Tabla ARCA por franja [<12 hs, 12 a <16 hs, 16 hs o más]; cada una: [aporte obra social (a cargo de la empleada), contribución SIPA, cuota ART]
+const APO={"2026-11":{
+ mayor:[[2084.85,729.90,8138.91],[3863.30,1459.48,11840.02],[25694.55,2128.79,17201.29]],
+ menor:[[2084.85,0,8138.91],[3863.30,0,11840.02],[25694.55,0,17201.29]],
+ jub:[[0,729.90,8138.91],[0,1459.48,11840.02],[0,2128.79,17201.29]]}};
+const ZONA=0.31, REFORMA=new Date(2026,2,6);
+const PRECIO=1500; // precio del PDF (a definir)
+const CATN={gen:"Tareas generales",cui:"Cuidado de personas",esp:"Tareas específicas",cas:"Casero/a",sup:"Supervisor/a"};
+const CONDN={mayor:"Mayor de 18 años",menor:"16 o 17 años",jub:"Jubilada"};
+let DOC=null;
+const MESES=["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+
+const $=id=>document.getElementById(id);
+const st={desc:true,ret:"con",tab:"sueldo",incPre:false,tomoVac:false,motivo:"despido",egr:"2026-12-15",mejorSem:null,mesesSem:6};
+const money=n=>"$ "+n.toLocaleString("es-AR",{minimumFractionDigits:2,maximumFractionDigits:2});
+const pd=s=>{const[a,b,c]=s.split("-").map(Number);return new Date(a,b-1,c||1)};
+const ddmmaa=d=>String(d.getDate()).padStart(2,"0")+"/"+String(d.getMonth()+1).padStart(2,"0")+"/"+String(d.getFullYear()).slice(2);
+const mesesEntre=(a,b)=>{let m=(b.getFullYear()-a.getFullYear())*12+(b.getMonth()-a.getMonth());if(b.getDate()<a.getDate())m--;return Math.max(0,m)};
+const finMes=(y,m)=>new Date(y,m+1,0);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+// Meses: desde la primera escala cargada hasta el mes siguiente al actual
+const KEYS=Object.keys(ESC).sort(),hoy=new Date(),opts=[];
+{let [y,m]=KEYS[0].split("-").map(Number);const lim=new Date(hoy.getFullYear(),hoy.getMonth()+1,1);
+ while(new Date(y,m-1,1)<=lim){opts.push(y+"-"+String(m).padStart(2,"0"));m++;if(m>12){m=1;y++}}}
+$("mes").innerHTML=opts.reverse().map(k=>{const[y,m]=k.split("-");return `<option value="${k}">${MESES[m-1]} ${y}</option>`}).join("");
+$("mes").value=KEYS[0];
+const escDe=k=>KEYS.filter(x=>x<=k).pop()||KEYS[0];
+
+function seg(id,key){$(id).addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;st[key]=b.dataset.v;[...$(id).children].forEach(x=>x.classList.toggle("on",x===b));render()})}
+seg("ret","ret");
+$("tabs").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;st.tab=b.dataset.t;[...$("tabs").children].forEach(x=>x.classList.toggle("on",x===b));render()});
+["cat","hs","dias","ing","mes","cond","zona"].forEach(id=>$(id).addEventListener("input",render));
+
+function sueldo(){
+  const k=$("mes").value,[y,m]=k.split("-").map(Number),cat=$("cat").value;
+  let ret=st.ret;if(cat==="cas")ret="sin";
+  const ek=escDe(k),e=ESC[ek][cat],hs=+$("hs").value||0,dias=Math.min(6,Math.max(1,+$("dias").value||1));
+  // Criterio: hasta 23 hs = por hora; 24 a 31 hs = mensual proporcional (hs/48); 32 a 48 hs = mensual completo (art. 92 ter LCT)
+  const porHora=hs<24, completo=hs>=32;
+  const vh=ret==="con"?e[0]:e[1],vm=ret==="con"?e[2]:e[3];
+  const basico=porHora?vh*hs*4.33:completo?vm:vm*hs/48;
+  const ing=pd($("ing").value),fm=finMes(y,m-1);
+  const anios=Math.floor(mesesEntre(ing,fm)/12);
+  const antig=basico*0.01*anios, zona=$("zona").checked?basico*ZONA:0;
+  const total=basico+antig+zona;
+  const fr=hs<12?0:hs<16?1:2;
+  const apoK=Object.keys(APO).sort().filter(x=>x<=k).pop()||Object.keys(APO).sort()[0];
+  const [ap,co,art]=APO[apoK][$("cond").value][fr], apo=ap+co+art;
+  return {k,ek,y,m,cat,ret,porHora,completo,vh,vm,hs,dias,basico,anios,antig,zona,total,fr,ap,co,art,apo,apoK,ing,fm,hsDia:hs/dias};
+}
+const franja=["menos de 12 hs","12 a 16 hs","16 hs o más"];
+const linea=(t,v,s)=>`<div class="l"><span>${t}${s?`<small>${s}</small>`:""}</span><span>${v}</span></div>`;
+
+function diasVac(ing,alDia){
+  const meses=mesesEntre(ing,alDia),a=meses/12;
+  if(meses<6){const sem=Math.floor((alDia-ing)/(7*864e5));return {d:Math.floor(sem/4),txt:"menos de 6 meses: 1 día cada 4 semanas"}}
+  if(a<=5)return{d:14,txt:"hasta 5 años"};if(a<=10)return{d:21,txt:"más de 5 y hasta 10 años"};if(a<=20)return{d:28,txt:"más de 10 y hasta 20 años"};return{d:35,txt:"más de 20 años"};
+}
+
+function vSueldo(s){
+  const mesTxt=MESES[s.m-1]+" "+s.y;
+  let h=`<div class="rec">`;
+  h+=linea("Sueldo básico",money(s.basico),s.porHora?`${s.hs} hs por semana × ${money(s.vh)} la hora × 4,33 semanas (${money(s.vh*s.hs)} por semana)`:s.completo?`Sueldo mensual completo (${s.hs} hs: desde 32 hs se paga el mes entero)`:`Sueldo mensual ${money(s.vm)} × ${s.hs} de 48 hs`);
+  if(s.anios>0)h+=linea(`Antigüedad (${s.anios} ${s.anios===1?"año":"años"} × 1%)`,money(s.antig));
+  if(s.zona)h+=linea("Zona desfavorable (31%)",money(s.zona));
+  h+=linea("<b>Sueldo bruto</b>","<b>"+money(s.total)+"</b>");
+  const d=st.desc?s.ap:0;
+  if(s.ap)h+=`<div class="l"><span><label class="chk" style="margin:0"><input type="checkbox" id="desc" ${st.desc?"checked":""}> Descontar su aporte de obra social</label><small>Es la parte que la ley pone a cargo de la empleada</small></span><span>${st.desc?"− "+money(s.ap):"—"}</span></div>`;
+  h+=`</div><div class="big"><span>Le pagás a la empleada<br><small style="opacity:.85">neto, trabajado en ${mesTxt}</small></span><b>${money(s.total-d)}</b></div>`;
+  // Vencimiento F.102/RT: día 10 del mes siguiente; si cae sábado o domingo, pasa al lunes (los feriados no están contemplados)
+  const vto=new Date(s.y,s.m,10);while(vto.getDay()===0||vto.getDay()===6)vto.setDate(vto.getDate()+1);
+  h+=`<div class="sub"><span>Además pagás en ARCA (F. 102/RT)<small class="muted" style="display:block">${s.ap?`Aporte obra social ${money(s.ap)} · `:""}${s.co?`contribución jubilatoria ${money(s.co)} · `:""}ART ${money(s.art)} · franja ${franja[s.fr]}</small><small style="display:block;font-weight:600;margin-top:2px">Vence el ${ddmmaa(vto)}</small></span><span>${money(s.apo)}</span></div>`;
+  const cond=$("cond").value;
+  if(cond==="jub")h+=`<p class="muted" style="margin:8px 2px 0">Al ser jubilada no paga aporte de obra social, así que no hay nada para descontarle. Solo pagás la contribución jubilatoria y la ART.</p>`;
+  if(cond==="menor")h+=`<p class="muted" style="margin:8px 2px 0">Con 16 o 17 años no se paga contribución jubilatoria: solo obra social y ART.</p>`;
+  if(s.fr<2&&cond!=="jub")h+=`<p class="muted" style="margin:8px 2px 0">Con menos de 16 hs, la empleada puede completar por su cuenta la obra social con el pago voluntario (F. 575/RT), que vence el día 15.</p>`;
+  h+=`<div class="sub"><span><b>Te cuesta en total</b><small class="muted" style="display:block">Lo que le pagás + lo que pagás en ARCA</small></span><span>${money(s.total-d+s.apo)}</span></div>`;
+  DOC={tit:"Detalle de liquidación de sueldo",per:"Período "+mesTxt,filas:[["Sueldo básico",s.porHora?`${s.hs} hs × ${money(s.vh)} la hora × 4,33 semanas`:(s.completo?"Sueldo mensual completo":`Sueldo mensual × ${s.hs} de 48 hs`),s.basico]],dest:["Neto a pagar a la trabajadora",s.total-d],
+    arca:{ap:s.ap,co:s.co,art:s.art,tot:s.apo,vto:ddmmaa(vto),fr:franja[s.fr]},costo:s.total-d+s.apo};
+  if(s.anios>0)DOC.filas.push(["Adicional por antigüedad",`${s.anios} años × 1%`,s.antig]);
+  if(s.zona)DOC.filas.push(["Zona desfavorable","31%",s.zona]);
+  DOC.filas.push(["Sueldo bruto","",s.total,"tot"]);
+  if(d)DOC.filas.push(["Aporte obra social (a cargo de la trabajadora)","",-d,"neg"]);
+  if(s.ek!==s.k)h+=`<div class="note">Todavía no hay escala nueva para ${mesTxt}. Mientras no salga un acuerdo, siguen rigiendo los mínimos de ${MESES[+s.ek.split("-")[1]-1]} ${s.ek.split("-")[0]}, que son los que usamos.</div>`;
+  if(!s.porHora&&!s.completo)h+=`<div class="note">Entre 24 y 31 hs se paga una parte del sueldo mensual. Por eso puede dar menos que pagar por hora con menos horas: es lo que marca la escala, no un error.</div>`;
+  if(s.apoK!==s.k)h+=`<div class="note">ARCA todavía no publicó los aportes de ${mesTxt}. Mostramos los de ${MESES[+s.apoK.split("-")[1]-1]}; cuando salgan, se actualizan solos.</div>`;
+  if(s.cat==="cas")h+=`<div class="note">Los caseros solo existen en la modalidad sin retiro.</div>`;
+  return h;
+}
+
+function vSac(s){
+  const mejor=st.mejorSem??Math.round(s.total*100)/100;
+  const sac=mejor/2*(st.mesesSem/6);
+  const sem=s.m<=6?"primer semestre (enero a junio)":"segundo semestre (julio a diciembre)";
+  DOC={tit:"Detalle de aguinaldo (SAC)",per:"Aguinaldo del "+sem+" "+s.y,filas:[["Mejor sueldo del semestre","",mejor],["Meses trabajados en el semestre",`${st.mesesSem} de 6`,null]],dest:["Aguinaldo a pagar",sac]};
+  return `<label for="mejor">Sueldo más alto del semestre</label><input id="mejor" type="number" step="0.01" value="${mejor}">
+  <div class="help">Incluí antigüedad y zona. Lo completamos con el sueldo calculado; cambialo si algún mes cobró más.</div>
+  <label for="msem">Meses trabajados en el semestre</label><select id="msem">${[1,2,3,4,5,6].map(n=>`<option ${n===st.mesesSem?"selected":""}>${n}</option>`).join("")}</select>
+  <div class="big"><span>Aguinaldo del ${sem}</span><b>${money(sac)}</b></div>
+  <p class="muted">Es la mitad del sueldo más alto del semestre${st.mesesSem<6?`, proporcional a ${st.mesesSem} de 6 meses`:""}. Se paga hasta el 30/06 y el 18/12.</p>`;
+}
+
+function vVac(s){
+  const dic=new Date(s.y,11,31),v=diasVac(s.ing,dic);
+  const diasLab=Math.round(v.d/7*s.dias);
+  const monto=s.porHora?diasLab*s.hsDia*s.vh*(1+0.01*s.anios+($("zona").checked?ZONA:0)):s.total/30*v.d;
+  DOC={tit:"Detalle de vacaciones",per:"Vacaciones "+s.y,filas:[["Días de vacaciones",v.txt+" · "+v.d+" días corridos",null]],dest:["Se le paga por las vacaciones",monto]};
+  if(s.porHora)DOC.filas.push(["Días que habría trabajado",`${diasLab} días × ${(s.hsDia).toFixed(1).replace(".",",")} hs`,null]);
+  return `<div class="rec">${linea("Antigüedad al 31/12/"+String(s.y).slice(2),Math.floor(mesesEntre(s.ing,dic)/12)+" años",v.txt)}${linea("Días de vacaciones",v.d+" días corridos")}${s.porHora?linea("Días que habría trabajado",diasLab+" días",`${s.dias} días por semana × ${(s.hsDia).toFixed(1).replace(".",",")} hs`):""}</div>
+  <div class="big"><span>Se le paga por las vacaciones</span><b>${money(monto)}</b></div>
+  <p class="muted">En casas particulares no hay plus vacacional: cobra lo mismo que si trabajara esos días. Se pagan antes de salir de vacaciones y se avisan con 45 días de anticipación.</p>`;
+}
+
+function vFin(s){
+  const egr=pd(st.egr),meses=mesesEntre(s.ing,egr);
+  const prueba=s.ing>=REFORMA?{txt:"6 meses (Ley 27.802)",en:meses<6}:{txt:s.ret==="con"?"15 días (régimen anterior)":"30 días (régimen anterior)",en:(egr-s.ing)/864e5<(s.ret==="con"?15:30)};
+  const mejor=st.mejorSem??Math.round(s.total*100)/100, dia=mejor/30;
+  const dm=egr.getDate(),ult=finMes(egr.getFullYear(),egr.getMonth()).getDate();
+  const trab=dia*dm;
+  const ini=new Date(egr.getFullYear(),egr.getMonth()<6?0:6,1),finS=new Date(egr.getFullYear(),egr.getMonth()<6?5:11,egr.getMonth()<6?30:31);
+  const dSem=Math.round((finS-ini)/864e5)+1,dTr=Math.round((egr-(s.ing>ini?s.ing:ini))/864e5)+1;
+  const sac=mejor/2*Math.max(0,dTr)/dSem;
+  const v=diasVac(s.ing,new Date(egr.getFullYear(),11,31)),y0=new Date(egr.getFullYear(),0,1);
+  const dAnio=Math.round((egr-(s.ing>y0?s.ing:y0))/864e5)+1;
+  const dVac=st.tomoVac?0:v.d*dAnio/365, vac=dia*dVac;
+  const desp=st.motivo==="despido";
+  let anios=Math.floor(meses/12)+((meses%12)>3?1:0);if(anios<1)anios=1;
+  const ind=desp&&!prueba.en?mejor*anios:0;
+  const diasPre=meses<12?10:30, pre=dia*diasPre, integ=dm<ult?dia*(ult-dm):0;
+  const total=trab+sac+vac+ind+(desp&&st.incPre?pre+integ:0);
+  DOC={tit:"Liquidación final",per:`Egreso ${ddmmaa(egr)} · ${desp?"Despido sin causa":"Renuncia"}`,filas:[["Días trabajados del mes",`${dm} días`,trab],["Aguinaldo proporcional",`${Math.max(0,dTr)} de ${dSem} días del semestre`,sac],["Vacaciones no gozadas",st.tomoVac?"Ya las tomó":`${dVac.toFixed(1).replace(".",",")} días proporcionales`,vac]],dest:["Total liquidación final",total]};
+  if(desp)DOC.filas.push(["Indemnización por antigüedad",prueba.en?"En período de prueba: no corresponde":`${anios} ${anios===1?"sueldo":"sueldos"}`,ind]);
+  if(desp&&st.incPre)DOC.filas.push(["Preaviso e integración del mes",`${diasPre} días + ${ult-dm} días`,pre+integ]);
+  let h=`<div class="row2"><div><label for="egr">Fecha de egreso</label><input id="egr" type="date" value="${esc(st.egr)}"></div>
+  <div><label for="mot">Motivo</label><select id="mot"><option value="despido" ${desp?"selected":""}>Despido sin causa</option><option value="renuncia" ${!desp?"selected":""}>Renuncia</option></select></div></div>
+  <label for="mejor2">Mejor sueldo del último año</label><input id="mejor2" type="number" step="0.01" value="${mejor}">
+  <label class="chk"><input type="checkbox" id="tomo" ${st.tomoVac?"checked":""}> Ya se tomó las vacaciones de este año</label>
+  <div class="rec" style="margin-top:14px">`;
+  h+=linea(`Días trabajados del mes (${dm})`,money(trab),"Mejor sueldo ÷ 30 × días");
+  h+=linea("Aguinaldo proporcional",money(sac),`${Math.max(0,dTr)} de ${dSem} días del semestre`);
+  h+=linea("Vacaciones no gozadas",money(vac),st.tomoVac?"Ya las tomó":`${dVac.toFixed(1).replace(".",",")} días proporcionales`);
+  if(desp)h+=linea("Indemnización por antigüedad",money(ind),prueba.en?"No corresponde: está en período de prueba":`${anios} ${anios===1?"sueldo":"sueldos"} (1 por año o fracción mayor a 3 meses)`);
+  if(desp&&st.incPre)h+=linea("Preaviso + integración del mes",money(pre+integ),"Incluido por vos");
+  h+=`</div><div class="big"><span>Liquidación final al ${ddmmaa(egr)}</span><b>${money(total)}</b></div>`;
+  if(desp){
+    h+=`<div class="pre"><h3>Preaviso (aparte)</h3>
+    <div class="rec">${linea(`Preaviso: ${diasPre} días`,money(pre),meses<12?"Menos de 1 año de antigüedad":"Más de 1 año de antigüedad")}${integ?linea(`Integración del mes (${ult-dm} días)`,money(integ),"Días que faltan hasta fin de mes"):""}</div>
+    <label class="chk"><input type="checkbox" id="incPre" ${st.incPre?"checked":""}> Sumar el preaviso a la liquidación</label>
+    <p class="muted" style="margin:8px 0 0">Corresponde si despediste sin avisar con anticipación. Si avisaste ${diasPre} días antes, no lo sumes.${prueba.en?' <b>Ojo:</b> está en período de prueba y la Ley 27.802 no aclaró si igual corresponde preaviso; hay opiniones distintas. Consultalo.':""}</p></div>`;
+  }
+  h+=`<p class="muted">Período de prueba: ${prueba.txt}. ${prueba.en?'<span style="color:var(--pink);font-weight:600">Todavía está dentro.</span>':'<span class="ok">Ya lo superó.</span>'} Desde 2024 no existe la doble indemnización por falta de registro.</p>`;
+  return h;
+}
+
+function render(){
+  const s=sueldo();
+  $("modo").innerHTML=s.porHora?"Hasta 23 hs por semana: <b>se paga por hora</b>.":s.completo?"De 32 a 48 hs por semana: <b>se paga el sueldo mensual completo</b>.":"De 24 a 31 hs por semana: <b>se paga por mes, proporcional a las horas</b>.";
+  $("mesHelp").textContent=`Se cobra en los primeros días del mes siguiente.`;
+  $("out").innerHTML=st.tab==="sueldo"?vSueldo(s):st.tab==="sac"?vSac(s):st.tab==="vac"?vVac(s):vFin(s);
+  const on=(id,ev,fn)=>{const el=$(id);if(el)el.addEventListener(ev,fn)};
+  on("mejor","change",e=>{st.mejorSem=+e.target.value||0;render()});
+  on("mejor2","change",e=>{st.mejorSem=+e.target.value||0;render()});
+  on("msem","change",e=>{st.mesesSem=+e.target.value;render()});
+  on("egr","change",e=>{st.egr=e.target.value||st.egr;render()});
+  on("mot","change",e=>{st.motivo=e.target.value;render()});
+  on("tomo","change",e=>{st.tomoVac=e.target.checked;render()});
+  on("desc","change",e=>{st.desc=e.target.checked;render()});
+  on("incPre","change",e=>{st.incPre=e.target.checked;render()});
+}
+// ===== Descarga en PDF (pago simulado en esta vista previa) =====
+const cuitOk=c=>{c=String(c).replace(/\D/g,"");if(c.length!==11)return false;const m=[5,4,3,2,7,6,5,4,3,2];let t=0;for(let i=0;i<10;i++)t+=+c[i]*m[i];let v=11-t%11;if(v===11)v=0;if(v===10)v=9;return v===+c[10]};
+const fmtCuit=c=>{c=String(c).replace(/\D/g,"");return c.length===11?`${c.slice(0,2)}-${c.slice(2,10)}-${c[10]}`:c};
+const ov=$("ov"),md=$("md");
+const cerrar=()=>{ov.classList.remove("on");md.classList.remove("wide")};
+ov.addEventListener("click",e=>{if(e.target===ov)cerrar()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")cerrar()});
+const datos={con:false,en:"",ec:"",tn:"",tc:""};
+function paso1(){
+  md.classList.remove("wide");
+  md.innerHTML=`<h3 id="mdT">Descargar en PDF</h3><p class="muted" style="margin:0">Te armamos un PDF prolijo con el detalle de esta liquidación.</p>
+  <div class="precio"><span>Costo</span><b>${money(PRECIO)}</b></div>
+  <label class="chk"><input type="checkbox" id="conD" ${datos.con?"checked":""}> Agregar datos del empleador y la trabajadora</label>
+  <div class="campos ${datos.con?"on":""}" id="camp">
+    <label for="en">Empleador/a: nombre y apellido</label><input id="en" value="${esc(datos.en)}" autocomplete="name">
+    <label for="ec">Empleador/a: CUIT</label><input id="ec" inputmode="numeric" placeholder="20-12345678-9" value="${esc(datos.ec)}"><div class="err" id="eec"></div>
+    <label for="tn">Trabajadora: nombre y apellido</label><input id="tn" value="${esc(datos.tn)}">
+    <label for="tc">Trabajadora: CUIL</label><input id="tc" inputmode="numeric" placeholder="27-12345678-9" value="${esc(datos.tc)}"><div class="err" id="etc"></div>
+  </div>
+  <div class="acc"><button class="b2" id="cancel">Cancelar</button><button class="b1" id="pagar">Pagar con Mercado Pago</button></div>
+  <p class="sim">Vista previa: el pago está simulado, no se cobra nada.</p>`;
+  $("conD").onchange=e=>{datos.con=e.target.checked;$("camp").classList.toggle("on",datos.con)};
+  $("cancel").onclick=cerrar;
+  $("pagar").onclick=()=>{
+    if(datos.con){
+      ["en","ec","tn","tc"].forEach(k=>datos[k]=$(k).value.trim());
+      let ok=true;
+      for(const k of ["ec","tc"]){const bad=datos[k]&&!cuitOk(datos[k]);$("e"+k).textContent=bad?"Revisá el número: no es un CUIT/CUIL válido.":"";if(bad)ok=false}
+      if(!ok)return;
+    }
+    paso2();
+  };
+}
+function paso2(){
+  md.innerHTML=`<h3 id="mdT">Mercado Pago</h3><p class="muted">Acá se abriría la pantalla de pago de Mercado Pago para abonar ${money(PRECIO)}.</p>
+  <div class="acc"><button class="b2" id="volver">Volver</button><button class="b1" id="aprob">Simular pago aprobado</button></div>`;
+  $("volver").onclick=paso1;$("aprob").onclick=paso3;
+}
+function hoja(){
+  const D=DOC,hoy=new Date(),s=sueldo();
+  const dato=(a,b)=>`<div><span>${a}</span><span>${esc(b)}</span></div>`;
+  let g="";
+  if(datos.con){g+=dato("Empleador/a",datos.en||"—")+dato("CUIT empleador/a",datos.ec?fmtCuit(datos.ec):"—")+dato("Trabajadora",datos.tn||"—")+dato("CUIL trabajadora",datos.tc?fmtCuit(datos.tc):"—")}
+  g+=dato("Categoría",CATN[s.cat])+dato("Modalidad",(s.ret==="con"?"Con retiro":"Sin retiro")+" · "+(s.porHora?"por hora":"mensual"))+dato("Horas por semana",`${s.hs} hs (${s.dias} días)`)+dato("Fecha de ingreso",ddmmaa(s.ing))+dato("Antigüedad",s.anios+" años")+dato("Condición",CONDN[$("cond").value]);
+  const fila=f=>`<tr class="${f[3]||""}"><td>${esc(f[0])}${f[1]?`<small>${esc(f[1])}</small>`:""}</td><td>${f[2]==null?"":(f[2]<0?"− "+money(-f[2]):money(f[2]))}</td></tr>`;
+  let h=`<div class="hoja"><div class="hd"><b style="display:flex;align-items:center;gap:8px"><img src="../assets/logo-rindex.png" alt="" style="width:24px;height:24px;border-radius:50%">Rindex</b><span>herramientas.rindexia.com · ${ddmmaa(hoy)}</span></div>
+  <h4>${esc(D.tit)}</h4><div class="sb">Personal de casas particulares · Ley 26.844 · ${esc(D.per)}</div>
+  <div class="dg">${g}</div><table>${D.filas.map(fila).join("")}</table>
+  <div class="nt"><span>${esc(D.dest[0])}</span><b>${money(D.dest[1])}</b></div>`;
+  if(D.arca){const A=D.arca;h+=`<h5>Pago en ARCA (F. 102/RT) · vence el ${A.vto}</h5><table>${A.ap?fila(["Aporte obra social","",A.ap]):""}${A.co?fila(["Contribución jubilatoria (SIPA)","",A.co]):""}${fila(["Cuota ART","",A.art])}${fila(["Total a pagar en ARCA","Franja "+A.fr,A.tot,"tot"])}${fila(["Costo total para el empleador","Neto + pago en ARCA",D.costo,"tot"])}</table>`}
+  h+=`<p class="nota">El recibo de sueldo oficial se emite en ARCA, en el servicio "Personal de Casas Particulares".</p>
+  <div class="fi"><div>Firma empleador/a</div><div>Firma trabajadora</div></div>
+  <div class="pie"><span>Cálculo orientativo. No reemplaza el asesoramiento profesional.</span><span>Rindex · rindexia.com</span></div></div>`;
+  return h;
+}
+function paso3(){
+  render();
+  md.classList.add("wide");
+  md.innerHTML=`<div class="ok2">✓ Pago aprobado. Tu PDF se está descargando.</div>
+  <div id="hojaPdf">${hoja()}</div>
+  <div class="acc"><button class="b2" id="cerrarF">Cerrar</button><button class="b1" id="bajar" style="background:var(--vio)">Descargar de nuevo</button></div>
+  <p class="sim" id="estPdf"></p>`;
+  $("cerrarF").onclick=cerrar;$("bajar").onclick=descargar;
+  descargar();
+}
+// Genera el PDF en el navegador (html2pdf desde cdnjs). Los datos no salen de la computadora del usuario.
+function cargarLib(){return new Promise((ok,no)=>{if(window.html2pdf)return ok();const sc=document.createElement("script");sc.src="../assets/html2pdf.bundle.min.js";sc.onload=ok;sc.onerror=no;document.head.appendChild(sc)})}
+async function descargar(){
+  const est=$("estPdf");if(est)est.textContent="Generando el archivo…";
+  try{
+    await cargarLib();
+    var tmp=document.createElement("div");tmp.style.cssText="position:fixed;left:0;top:0;width:760px;z-index:-1;pointer-events:none";tmp.innerHTML=hoja();tmp.firstElementChild.style.boxShadow="none";document.body.appendChild(tmp);
+    const s=sueldo(),nom=`Rindex ${DOC.tit} ${MESES[s.m-1]} ${s.y}.pdf`.replace(/[()]/g,"");
+    await html2pdf().set({margin:[8,8,8,8],filename:nom,image:{type:"jpeg",quality:0.98},html2canvas:{scale:2,backgroundColor:"#ffffff",scrollX:0,scrollY:0},pagebreak:{mode:["css","legacy"],avoid:["tr",".nt",".fi"]},jsPDF:{unit:"mm",format:"a4",orientation:"portrait"}}).from(tmp.firstElementChild).save();
+    tmp.remove();
+    if(est)est.textContent="Listo. Si no se descargó, tocá “Descargar de nuevo”.";
+  }catch(e){try{tmp&&tmp.remove()}catch(_){}if(est)est.textContent="No se pudo descargar desde esta vista. En herramientas.rindexia.com se descarga normalmente.";}
+}
+$("btnPdf").onclick=()=>{paso1();ov.classList.add("on")};
+
+render();
+}
+</script>
+<style>
+.rindex-watermark{position:fixed;bottom:0;left:0;width:100%;background:#1B1740;color:#fff;text-align:center;
+  font-size:12px;padding:9px 14px;z-index:99999;box-shadow:0 -2px 10px rgba(0,0,0,.18);
+  font-family:"Poppins","Segoe UI",Arial,sans-serif;}
+.rindex-watermark a{color:#fff;font-weight:700;text-decoration:underline;}
+.rindex-watermark img{width:16px;height:16px;border-radius:50%;vertical-align:-3px;margin-right:6px;}
+@media print{.rindex-watermark{display:none !important;}}
+</style>
+<div class="rindex-watermark no-print"><img src="../assets/logo-rindex.png" alt="">📬 Recibí gratis los vencimientos de cada mes en tu mail — <a href="https://rindexia.com/vencimientos-por-mail/" target="_blank" rel="noopener">Suscribite acá</a> · <a href="https://rindexia.com/" target="_blank" rel="noopener">rindexia.com</a></div>
+<script src="../assets/rindex-share.js?v=2" defer></script>
+
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "c52853c676a74cb69406e268342b1155"}'></script><!-- End Cloudflare Web Analytics -->
+<!-- GoatCounter (privado: solo cuenta visitas y usos, no guarda datos cargados) -->
+<script data-goatcounter="https://rindex.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script>
+(function(){
+  var nombres={'':'Inicio / Liquidador','convertidor':'Conversor','calculadora-sueldo':'Calculadora de Sueldo','control-costos':'Gestión de Costos','monotributo':'Monotributo','despidos':'Indemnización','vencimientos':'Vencimientos','aguinaldo':'Aguinaldo','empleada-domestica':'Empleada doméstica'};
+  var seg=(location.pathname.replace(/^\/rindex-herramientas\/?/,'').split('/')[0]||'');
+  var tool=nombres[seg]||seg||'Inicio';
+  function send(nombre){
+    var p='uso/'+tool+' · '+nombre;
+    var go=function(){try{window.goatcounter.count({path:p,title:p,event:true});}catch(e){}};
+    if(window.goatcounter&&window.goatcounter.count)go();else setTimeout(function(){if(window.goatcounter&&window.goatcounter.count)go();},1500);
+  }
+  var usado=false;
+  function marcarUso(e){
+    var t=e.target;if(!t||!t.tagName)return;
+    if(t.type==='file'){send('subió archivo');}
+    if(!usado&&/^(INPUT|SELECT|TEXTAREA)$/.test(t.tagName)){usado=true;send('usó la herramienta');}
+  }
+  document.addEventListener('change',marcarUso,true);
+  document.addEventListener('input',marcarUso,true);
+  document.addEventListener('click',function(e){
+    var b=e.target&&e.target.closest&&e.target.closest('button,a.btn,input[type=submit],input[type=button]');
+    if(!b)return;
+    var txt=(b.innerText||b.value||b.getAttribute('aria-label')||'').replace(/\s+/g,' ').trim().slice(0,40);
+    if(!txt||/^[×✕x]$/i.test(txt))return;
+    send('botón: '+txt);
+  },true);
+})();
+</script>
+<!-- Fin GoatCounter -->
+</body>
+</html>
