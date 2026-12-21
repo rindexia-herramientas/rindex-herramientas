@@ -129,6 +129,8 @@ td{padding:9px 6px;border-bottom:1px solid #EEE9FA;vertical-align:top}td:first-c
         <div><label for="nombre">Nombre y apellido</label><input type="text" id="nombre" maxlength="80" autocomplete="name"></div>
         <div><label for="mail">Mail</label><input type="email" id="mail" maxlength="120" autocomplete="email"></div>
       </div>
+      <label for="mail2">Repetí tu mail</label>
+      <input type="email" id="mail2" maxlength="120" autocomplete="off" placeholder="Para asegurarnos de que esté bien escrito">
       <label for="wpp">WhatsApp <span class="opc">(opcional)</span></label>
       <input type="tel" id="wpp" maxlength="30" autocomplete="tel">
       <input type="text" id="web" class="honey" tabindex="-1" autocomplete="off" aria-hidden="true">
@@ -157,6 +159,7 @@ td{padding:9px 6px;border-bottom:1px solid #EEE9FA;vertical-align:top}td:first-c
   <div id="zona-ok" class="oculto">
     <div class="ok"><b>¡Listo! Tu pedido quedó registrado.</b>Código de tu pedido: <b id="ok-cod" style="display:inline;font-size:14px"></b><br><br>Podés seguir ahora mismo desde acá:</div>
     <a class="btn" id="ok-link" href="#">Seguir con los pasos</a>
+    <a class="btn2" id="ok-wpp" href="#" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none">💬 Guardarme el link en WhatsApp</a>
     <p class="hint" style="text-align:center">También te mandamos este link por mail a <b id="ok-mail"></b>. Si no lo ves en unos minutos, revisá Spam o Promociones.</p>
   </div>
 
@@ -214,6 +217,7 @@ $('form').addEventListener('submit', function(e){
   if (servicio === 'alta' && !anual){ err.textContent = 'Poné cuánto pensás facturar por mes.'; return; }
   if (!nombre){ err.textContent = 'Completá tu nombre.'; $('nombre').focus(); return; }
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail)){ err.textContent = 'Revisá el mail: ahí te llegan los pasos.'; $('mail').focus(); return; }
+  if (mail.toLowerCase() !== $('mail2').value.trim().toLowerCase()){ err.textContent = 'Los dos mails no coinciden. Revisalos.'; $('mail2').focus(); return; }
   if (!$('acepto').checked){ err.textContent = 'Marcá la casilla para continuar.'; return; }
 
   var cat = categoria(anual);
@@ -246,6 +250,8 @@ $('siguiente').addEventListener('click', function(){
       $('ok-mail').textContent = pedido.mail; $('ok-cod').textContent = d.codigo || '';
       $('ok-link').href = (servicio === 'alta' ? 'datos/' : 'recategorizacion/') + '?c=' + encodeURIComponent(d.codigo || '');
       $('ok-link').textContent = servicio === 'alta' ? 'Completar mis datos ahora' : 'Ver los pasos ahora';
+      var abs = new URL($('ok-link').getAttribute('href'), location.href).href;
+      $('ok-wpp').href = 'https://wa.me/?text=' + encodeURIComponent('Rindex · mi pedido ' + (d.codigo || '') + ': ' + abs);
       $('zona-presu').classList.add('oculto'); $('zona-ok').classList.remove('oculto'); arriba();
     })
     .catch(function(x){
