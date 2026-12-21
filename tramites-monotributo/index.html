@@ -154,7 +154,9 @@ td{padding:9px 6px;border-bottom:1px solid #EEE9FA;vertical-align:top}td:first-c
   </div>
 
   <div id="zona-ok" class="oculto">
-    <div class="ok"><b>¡Listo! Ya te mandamos un mail.</b>Revisá <span id="ok-mail"></span> (y la carpeta de spam, por las dudas). Ahí tenés los tres pasos: los datos que necesitamos, cómo darnos permiso en ARCA y el link de pago.<br><br>Código de tu pedido: <b id="ok-cod" style="display:inline;font-size:14px"></b></div>
+    <div class="ok"><b>¡Listo! Tu pedido quedó registrado.</b>Código de tu pedido: <b id="ok-cod" style="display:inline;font-size:14px"></b><br><br>Podés seguir ahora mismo desde acá:</div>
+    <a class="btn" id="ok-link" href="#">Seguir con los pasos</a>
+    <p class="hint" style="text-align:center">También te mandamos este link por mail a <b id="ok-mail"></b>. Si no lo ves en unos minutos, revisá Spam o Promociones.</p>
   </div>
 
   <div class="faq">
@@ -241,6 +243,8 @@ $('siguiente').addEventListener('click', function(){
     .then(function(d){
       if (!d.ok) throw new Error(d.error || 'error');
       $('ok-mail').textContent = pedido.mail; $('ok-cod').textContent = d.codigo || '';
+      $('ok-link').href = (servicio === 'alta' ? 'datos/' : 'recategorizacion/') + '?c=' + encodeURIComponent(d.codigo || '');
+      $('ok-link').textContent = servicio === 'alta' ? 'Completar mis datos ahora' : 'Ver los pasos ahora';
       $('zona-presu').classList.add('oculto'); $('zona-ok').classList.remove('oculto'); arriba();
     })
     .catch(function(x){
