@@ -124,20 +124,6 @@ td{padding:9px 6px;border-bottom:1px solid #EEE9FA;vertical-align:top}td:first-c
         <input type="text" id="mensual" inputmode="numeric" placeholder="$ 0">
         <p class="hint">Es una estimación para saber en qué categoría arrancás.</p>
       </div>
-      <div id="campo-rec" class="oculto">
-        <div class="row2">
-          <div>
-            <label for="anual">¿Cuánto facturaste en 2026?</label>
-            <input type="text" id="anual" inputmode="numeric" placeholder="$ 0">
-            <p class="hint">De enero a diciembre. Si no lo sabés, poné un aproximado.</p>
-          </div>
-          <div>
-            <label for="catActual">¿En qué categoría estás hoy? <span class="opc">(opcional)</span></label>
-            <select id="catActual"><option value="">No sé</option></select>
-          </div>
-        </div>
-      </div>
-
       <div class="row2">
         <div><label for="nombre">Nombre y apellido</label><input type="text" id="nombre" maxlength="80" autocomplete="name"></div>
         <div><label for="mail">Mail</label><input type="email" id="mail" maxlength="120" autocomplete="email"></div>
@@ -191,10 +177,9 @@ function arriba(){ window.scrollTo({top: $('zona-form').offsetTop - 20, behavior
 
 fetch('../monotributo/data.json').then(function(r){ return r.json(); }).then(function(d){
   CATS = d.oficial.categorias;
-  CATS.forEach(function(c){ var o = document.createElement('option'); o.value = c.letra; o.textContent = c.letra; $('catActual').appendChild(o); });
 }).catch(function(){});
 
-['mensual','anual'].forEach(function(id){
+['mensual'].forEach(function(id){
   $(id).addEventListener('input', function(){ var n = num(this.value); this.value = n ? pesos(n) : ''; });
 });
 
@@ -203,7 +188,6 @@ document.querySelectorAll('.serv').forEach(function(b){
     servicio = b.dataset.s;
     document.querySelectorAll('.serv').forEach(function(x){ x.classList.toggle('activo', x === b); });
     $('campo-alta').classList.toggle('oculto', servicio !== 'alta');
-    $('campo-rec').classList.toggle('oculto', servicio !== 'rec');
     $('f-titulo').textContent = servicio === 'alta' ? 'Alta para facturar: contanos un poco' : 'Recategorización: contanos un poco';
     $('zona-presu').classList.add('oculto'); $('zona-ok').classList.add('oculto');
     $('zona-form').classList.remove('oculto'); arriba();
@@ -220,19 +204,19 @@ $('form').addEventListener('submit', function(e){
   e.preventDefault();
   var err = $('err'); err.textContent = '';
   var tipo = document.querySelector('input[name=tipo]:checked');
-  var anual = servicio === 'alta' ? num($('mensual').value) * 12 : num($('anual').value);
+  var anual = servicio === 'alta' ? num($('mensual').value) * 12 : 0;
   var nombre = $('nombre').value.trim(), mail = $('mail').value.trim();
   if (!$('actividad').value.trim()){ err.textContent = 'Contanos a qué te dedicás.'; $('actividad').focus(); return; }
   if (!tipo){ err.textContent = 'Elegí qué vas a facturar.'; return; }
-  if (!anual){ err.textContent = servicio === 'alta' ? 'Poné cuánto pensás facturar por mes.' : 'Poné cuánto facturaste en 2026.'; return; }
+  if (servicio === 'alta' && !anual){ err.textContent = 'Poné cuánto pensás facturar por mes.'; return; }
   if (!nombre){ err.textContent = 'Completá tu nombre.'; $('nombre').focus(); return; }
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail)){ err.textContent = 'Revisá el mail: ahí te llegan los pasos.'; $('mail').focus(); return; }
   if (!$('acepto').checked){ err.textContent = 'Marcá la casilla para continuar.'; return; }
 
   var cat = categoria(anual);
   pedido = { servicio: servicio, nombre: nombre, mail: mail, wpp: $('wpp').value.trim(), tipo: tipo.value,
-    actividad: $('actividad').value.trim(), catActual: servicio === 'rec' ? $('catActual').value : '',
-    facturacion: (servicio === 'alta' ? pesos(num($('mensual').value)) + ' por mes' : pesos(anual) + ' en 2026'),
+    actividad: $('actividad').value.trim(), catActual: '',
+    facturacion: (servicio === 'alta' ? pesos(num($('mensual').value)) + ' por mes' : '-'),
     catEstimada: cat === 'fuera' ? '-' : (cat || ''), web: $('web').value };
 
   $('p-serv').textContent = servicio === 'alta' ? 'Alta para facturar' : 'Recategorización de monotributo';
@@ -243,7 +227,6 @@ $('form').addEventListener('submit', function(e){
     : '<li>Revisión de lo que facturaste</li><li>Cálculo de tu nueva categoría</li><li>Presentación de la recategorización en ARCA</li><li>Constancia por mail</li>';
   var av = $('p-aviso');
   if (cat === 'fuera'){ av.textContent = 'Con esa facturación superás el tope de la categoría K. Igual mandanos el pedido y te decimos qué te conviene.'; av.classList.remove('oculto'); }
-  else if (servicio === 'rec' && pedido.catActual && cat && pedido.catActual !== cat){ av.textContent = 'Por lo que facturaste, pasarías de la categoría ' + pedido.catActual + ' a la ' + cat + '.'; av.classList.remove('oculto'); }
   else av.classList.add('oculto');
   $('zona-form').classList.add('oculto'); $('zona-presu').classList.remove('oculto'); arriba();
 });
