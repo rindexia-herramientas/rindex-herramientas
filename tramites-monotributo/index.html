@@ -157,10 +157,9 @@ td{padding:9px 6px;border-bottom:1px solid #EEE9FA;vertical-align:top}td:first-c
   </div>
 
   <div id="zona-ok" class="oculto">
-    <div class="ok"><b>¡Listo! Tu pedido quedó registrado.</b>Código de tu pedido: <b id="ok-cod" style="display:inline;font-size:14px"></b><br><br>Podés seguir ahora mismo desde acá:</div>
-    <a class="btn" id="ok-link" href="#">Seguir con los pasos</a>
+    <div class="ok"><b>¡Listo! Ya te mandamos un mail.</b>Ahí tenés el link para seguir con los pasos.<br><br>Código de tu pedido: <b id="ok-cod" style="display:inline;font-size:14px"></b></div>
     <a class="btn2" id="ok-wpp" href="#" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none">💬 Guardarme el link en WhatsApp</a>
-    <p class="hint" style="text-align:center">También te mandamos este link por mail a <b id="ok-mail"></b>. Si no lo ves en unos minutos, revisá Spam o Promociones.</p>
+    <p class="hint" style="text-align:center">Te lo mandamos a <b id="ok-mail"></b>. Si no lo ves en unos minutos, revisá Spam o Promociones.</p>
   </div>
 
   <div class="faq">
@@ -248,9 +247,7 @@ $('siguiente').addEventListener('click', function(){
     .then(function(d){
       if (!d.ok) throw new Error(d.error || 'error');
       $('ok-mail').textContent = pedido.mail; $('ok-cod').textContent = d.codigo || '';
-      $('ok-link').href = (servicio === 'alta' ? 'datos/' : 'recategorizacion/') + '?c=' + encodeURIComponent(d.codigo || '');
-      $('ok-link').textContent = servicio === 'alta' ? 'Completar mis datos ahora' : 'Ver los pasos ahora';
-      var abs = new URL($('ok-link').getAttribute('href'), location.href).href;
+      var abs = new URL((servicio === 'alta' ? 'datos/' : 'recategorizacion/') + '?c=' + encodeURIComponent(d.codigo || ''), location.href).href;
       $('ok-wpp').href = 'https://wa.me/?text=' + encodeURIComponent('Rindex · mi pedido ' + (d.codigo || '') + ': ' + abs);
       $('zona-presu').classList.add('oculto'); $('zona-ok').classList.remove('oculto'); arriba();
     })
