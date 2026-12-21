@@ -1306,26 +1306,61 @@
     "ultima_verificacion": "2026-10-15",
     "nota": "Fechas sujetas a traslado si caen fin de semana o feriado (ya contempladas por la fuente). Ante cualquier duda, consultá el sitio oficial de ARCA (arca.gob.ar).",
     "modified_conocidos": {
-      "monotributo": "2026-04-17",
-      "autonomos": "2026-10-05",
-      "iva": "2026-12-14",
-      "ganancias_bienes_personales": "2026-07-20",
-      "sicore": "2026-10-26",
-      "cargas_sociales": "2026-10-06"
+      "monotributo": "2026-12-15",
+      "autonomos": "2026-12-15",
+      "iva": "2026-12-15",
+      "ganancias_bienes_personales": "2026-12-15",
+      "sicore": "2026-12-15",
+      "cargas_sociales": "2026-12-15"
     },
-    "ultimo_chequeo_automatico": "2026-12-15",
+    "ultimo_chequeo_automatico": "2026-12-21",
     "hash_conocidos": {
       "iibb_tucuman": "c54c5c33a7af43df01260edcdb70dc4d50e638a69edc140ae2916cfe001d9729"
     },
     "pendiente_revision": {
-      "detectado": "2026-12-15",
+      "detectado": "2026-12-21",
       "cambios": [
+        {
+          "pagina": "monotributo",
+          "url": "https://estudiodelamo.com/vencimiento-monotributo-recategorizacion/",
+          "modified_anterior": "2026-04-17",
+          "modified_nuevo": "2026-12-15",
+          "tiene_anio_siguiente": true
+        },
+        {
+          "pagina": "autonomos",
+          "url": "https://estudiodelamo.com/vencimientos-autonomos/",
+          "modified_anterior": "2026-10-05",
+          "modified_nuevo": "2026-12-15",
+          "tiene_anio_siguiente": true
+        },
         {
           "pagina": "iva",
           "url": "https://estudiodelamo.com/vencimientos-iva/",
+          "modified_anterior": "2026-12-14",
+          "modified_nuevo": "2026-12-15",
+          "tiene_anio_siguiente": true
+        },
+        {
+          "pagina": "ganancias_bienes_personales",
+          "url": "https://estudiodelamo.com/vencimientos-impuesto-ganancias-personas-fisicas-bienes-personales-anticipos/",
+          "modified_anterior": "2026-07-20",
+          "modified_nuevo": "2026-12-15",
+          "tiene_anio_siguiente": true
+        },
+        {
+          "pagina": "sicore",
+          "url": "https://estudiodelamo.com/vencimientos-retenciones-sicore/",
+          "modified_anterior": "2026-10-26",
+          "modified_nuevo": "2026-12-15",
+          "tiene_anio_siguiente": true
+        },
+        {
+          "pagina": "cargas_sociales",
+          "url": "https://estudiodelamo.com/vencimientos-cargas-sociales-relacion-de-dependencia/",
           "modified_anterior": "2026-10-06",
-          "modified_nuevo": "2026-12-14",
-          "tiene_anio_siguiente": false
+          "modified_nuevo": "2026-12-15",
+          "tiene_anio_siguiente": true
         }
       ],
       "nota": "Una o más páginas de referencia cambiaron. Revisar y cargar las fechas nuevas a mano en data.json."
