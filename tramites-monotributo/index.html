@@ -100,7 +100,7 @@ td{padding:9px 6px;border-bottom:1px solid #EEE9FA;vertical-align:top}td:first-c
     <button type="button" class="serv" data-s="rec">
       <div class="ic">🔄</div><h2>Recategorización</h2>
       <p>Revisamos lo que facturaste, calculamos tu nueva categoría y presentamos la recategorización en ARCA.</p>
-      <span class="precio">$ 58.600 · pago único</span>
+      <span class="precio">$ 125.200 · pago único</span>
     </button>
   </div>
 
@@ -157,7 +157,7 @@ td{padding:9px 6px;border-bottom:1px solid #EEE9FA;vertical-align:top}td:first-c
     <table>
       <tr><td>Trámite</td><td id="p-serv"></td></tr>
       <tr><td>Categoría estimada</td><td id="p-cat"></td></tr>
-      <tr><td>Total</td><td><span class="monto">$ 58.600</span><br><span class="hint">Pago único, con Mercado Pago.</span></td></tr>
+      <tr><td>Total</td><td><span class="monto" id="p-monto">$ 58.600</span><br><span class="hint">Pago único, con Mercado Pago.</span></td></tr>
     </table>
     <ul class="incluye" id="p-incluye"></ul>
     <div class="aviso oculto" id="p-aviso"></div>
@@ -236,6 +236,7 @@ $('form').addEventListener('submit', function(e){
     catEstimada: cat === 'fuera' ? '-' : (cat || ''), web: $('web').value };
 
   $('p-serv').textContent = servicio === 'alta' ? 'Alta para facturar' : 'Recategorización de monotributo';
+  $('p-monto').textContent = servicio === 'alta' ? '$ 58.600' : '$ 125.200';
   $('p-cat').textContent = cat && cat !== 'fuera' ? 'Categoría ' + cat : (cat === 'fuera' ? 'Supera el monotributo' : 'La vemos con tus datos');
   $('p-incluye').innerHTML = servicio === 'alta'
     ? '<li>Inscripción en el monotributo</li><li>Alta de tu actividad</li><li>Alta del punto de venta para hacer facturas</li><li>Constancias por mail</li>'
