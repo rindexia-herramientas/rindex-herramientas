@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recategorización de monotributo · Rindex</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../../assets/logo-rindex.png">
+<style>
+:root{--navy:#1B1740;--violet:#7C3AED;--violet-soft:#A78BFA;--grad:linear-gradient(120deg,#7C3AED 0%,#C026D3 55%,#EC4899 100%);
+  --bg:#F5F3FC;--line:#E4DEF7;--text:#241E3D;--soft:#6B6484;--ok-bg:#F1EBFF;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Poppins","Segoe UI",Arial,sans-serif;padding-bottom:40px}
+header{background:var(--navy);background-image:radial-gradient(circle at 15% 20%,rgba(124,58,237,.35),transparent 45%),radial-gradient(circle at 85% 80%,rgba(236,72,153,.30),transparent 50%);color:#fff;padding:20px}
+.hi{max-width:720px;margin:0 auto;display:flex;gap:12px;align-items:center}
+.hi img{width:46px;height:46px;border-radius:50%}
+.hi b{font-size:18px;display:block}.hi span{font-size:12.5px;color:#CBB9FF}
+.hi .cod{margin-left:auto;background:rgba(255,255,255,.12);border-radius:999px;padding:5px 12px;font-size:12px;color:#fff;white-space:nowrap}
+main{max-width:720px;margin:0 auto;padding:20px 16px}
+.intro{font-size:14px;line-height:1.55;margin:0 0 16px}
+.sec{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:16px;box-shadow:0 4px 18px rgba(76,29,149,.06)}
+.sec>h2{font-size:17px;color:var(--navy);margin:0 0 4px;display:flex;gap:10px;align-items:center}
+.sec>h2 .n{display:inline-flex;width:26px;height:26px;border-radius:50%;background:var(--grad);color:#fff;font-size:13px;align-items:center;justify-content:center;flex:none}
+.sec>.sub{font-size:12.5px;color:var(--soft);margin:0 0 6px}
+.item{border-top:1px solid #EEE9FA;padding:14px 0 4px}
+.item:first-of-type{border-top:0}
+.item>.q{font-weight:700;font-size:14px;color:var(--navy);margin-bottom:6px}
+.item>.q small{font-weight:400;color:var(--soft)}
+label.f{display:block;font-size:12px;color:var(--soft);margin-top:8px}
+input[type=text],input[type=number],input[type=date],select{width:100%;padding:10px 11px;font-size:14px;border:1px solid var(--line);border-radius:9px;margin-top:3px;font-family:inherit;background:#FBFAFF;color:var(--text)}
+input:focus,select:focus{outline:none;border-color:var(--violet-soft);background:#fff;box-shadow:0 0 0 3px rgba(124,58,237,.12)}
+.g{display:grid;gap:10px}.g2{grid-template-columns:1fr 1fr}.g4{grid-template-columns:1.2fr 2.4fr 1fr 1fr}
+@media(max-width:560px){.g4{grid-template-columns:1fr 1fr}.g4 .ancho{grid-column:1/-1}}
+.op{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:11px;padding:11px 12px;margin-top:8px;cursor:pointer;font-size:14px;background:#FBFAFF}
+.op input{accent-color:var(--violet);width:18px;height:18px;margin:1px 0 0;flex:none}
+.op:has(input:checked){border-color:var(--violet);background:var(--ok-bg)}
+.op b{display:block}.op span{font-size:12.5px;color:var(--soft)}
+.fila{display:flex;flex-wrap:wrap;gap:8px}.fila .op{flex:1 1 140px}
+.extra{margin:8px 0 2px 28px;padding-left:12px;border-left:3px solid var(--violet-soft)}
+.oculto{display:none!important}
+ol.pasos{margin:8px 0 0;padding-left:22px;font-size:13.5px;line-height:1.6}
+ol.pasos img{display:block;max-width:100%;border:1px solid var(--line);border-radius:8px;margin:6px 0 12px;box-shadow:0 2px 8px rgba(76,29,149,.08)}
+.contacto{font-size:14px;line-height:1.7}.contacto a{color:var(--violet);font-weight:600}
+.seguro{background:var(--ok-bg);border-radius:10px;padding:10px 12px;font-size:13px;margin:6px 0 4px;color:var(--navy)}
+.total{font-size:15px}.total b{font-size:24px;color:var(--violet)}
+.btn{display:block;width:100%;text-align:center;text-decoration:none;margin-top:12px;border:none;border-radius:11px;padding:14px;font-family:inherit;font-size:15px;font-weight:700;color:#fff;background:var(--grad);cursor:pointer;box-shadow:0 8px 20px rgba(124,58,237,.28)}
+.btn.mp{background:#009EE3;box-shadow:0 8px 20px rgba(0,158,227,.25)}
+.hint{font-size:12px;color:var(--soft);margin-top:6px;line-height:1.45}
+.err{color:#B91C1C;font-size:13px;margin-top:10px;min-height:1em}
+.ok{background:#E9FBEF;border:1px solid #B7EDC7;border-radius:14px;padding:18px;color:#166534;font-size:14px;line-height:1.6}
+</style>
+</head>
+<body>
+<header><div class="hi"><img src="../../assets/logo-rindex.png" alt=""><div><b>Rindex</b><span>Recategorización de monotributo</span></div><span class="cod" id="cod">MT-000000-XXXX</span></div></header>
+
+<main>
+<p class="intro">¡Hola! Son dos pasos y nosotros hacemos el resto. Cuando termines, tocá <b>Listo</b> al final para avisarnos.</p>
+<form id="form" novalidate>
+
+<section class="sec">
+  <h2><span class="n">1</span>Danos permiso en ARCA</h2>
+  <div class="seguro">🔒 Nunca te vamos a pedir tu clave fiscal.</div>
+  <label class="op"><input type="radio" name="permiso" value="Delego el servicio"><div><b>Opción 1: Delego el servicio</b><span>Te explicamos paso por paso. Es simple y más rápido.</span></div></label>
+  <div class="extra oculto" id="perm1">
+    <ol class="pasos">
+      <li>Entrá a <b>arca.gob.ar</b> con tu CUIT y tu clave fiscal.</li>
+      <li>Abrí <b>Administrador de Relaciones</b>.<img src="../img/paso-1-administrador.jpg" alt="Botón Administrador de relaciones" loading="lazy"></li>
+      <li>En “Autoridad de Aplicación”, elegí <b>tu nombre</b> en la lista.<img src="../img/paso-2-elegi-tu-nombre.jpg" alt="Elegí tu nombre en la lista" loading="lazy"></li>
+      <li>Tocá <b>Nueva Relación</b>.<img src="../img/paso-3-nueva-relacion.jpg" alt="Botón Nueva Relación" loading="lazy"></li>
+      <li>En “Servicio”, tocá <b>Buscar</b>, después <b>ARCA</b>, <b>Servicios interactivos</b> y elegí <b>Monotributo</b>.<img src="../img/paso-4-arca.jpg" alt="Elegí ARCA" loading="lazy"><img src="../img/paso-5-monotributo.jpg" alt="Elegí Monotributo" loading="lazy"></li>
+      <li>En “Representante”, tocá <b>Buscar</b> y poné el CUIT <b>27-37817001-5</b>. Tiene que aparecer <b>Stefania Ciliberti</b>.</li>
+      <li>Tocá <b>Confirmar</b>.<img src="../img/paso-6-representante.jpg" alt="Poné el CUIT y tocá Confirmar" loading="lazy"></li>
+      <li><b>Opcional:</b> si querés un informe más completo, sin pagar nada adicional, hacé el mismo recorrido con el servicio <b>Mis Comprobantes</b> y después con el servicio <b>Nuestra Parte</b>. En cada uno, al final tocá <b>Confirmar</b>.<img src="../img/paso-mis-comprobantes.jpg" alt="Servicio Mis Comprobantes" loading="lazy"></li>
+    </ol>
+    <label class="op"><input type="checkbox" id="extras"><div><b>También les di permiso en Mis Comprobantes y Nuestra Parte</b></div></label>
+  </div>
+  <label class="op"><input type="radio" name="permiso" value="Prefiero que me contacten por WhatsApp"><div><b>Opción 2: Contacto por WhatsApp</b><span>Te ayudamos a dar el acceso y resolvemos tus dudas.</span></div></label>
+  <div class="extra oculto contacto" id="perm2">
+    💬 WhatsApp: <a href="https://wa.me/5493464568193" target="_blank" rel="noopener">3464 56-8193</a><br>
+    ✉️ Mail: <a href="mailto:stciliberti@gmail.com">stciliberti@gmail.com</a>
+  </div>
+</section>
+
+<section class="sec">
+  <h2><span class="n">2</span>Hacé el pago</h2>
+  <p class="total">Total: <b>$ 125.200</b>, pago único.</p>
+  <a class="btn mp" href="https://mpago.la/33orWth" target="_blank" rel="noopener">Pagar con Mercado Pago</a>
+  <p class="hint">Cuando pagues, respondé el mail que te mandamos con el comprobante.</p>
+</section>
+
+<div class="err" id="err"></div>
+<button type="submit" class="btn" id="enviar">Listo, ya hice estos pasos</button>
+<p class="hint" style="text-align:center">Plazo estimado: <b>24 a 48 horas hábiles</b> desde que tenemos el acceso correcto en ARCA y el pago acreditado. Te mandamos la constancia por mail.</p>
+</form>
+<div id="ok" class="ok oculto"><b>¡Listo, nos llegó tu aviso!</b><br>Si todavía no pagaste, podés hacerlo con el botón de Mercado Pago. Cuando pagues, respondé nuestro mail con el comprobante.</div>
+</main>
+
+<script>
+var SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyAAPROdw6lL0zxZajkK2gu0ouQiQX24KEr9lDSy9U42flGrmSMZtnjwZilkVQIzOzTSQ/exec';
+function $(id){ return document.getElementById(id); }
+var q = new URLSearchParams(location.search); if (q.get('c')) $('cod').textContent = q.get('c');
+function ver(id, si){ $(id).classList.toggle('oculto', !si); }
+function radio(n){ var r=document.querySelector('input[name='+n+']:checked'); return r ? r.value : ''; }
+document.addEventListener('change', function(){
+  var p = radio('permiso'); ver('perm1', p==='Delego el servicio'); ver('perm2', p==='Prefiero que me contacten por WhatsApp');
+});
+$('form').addEventListener('submit', function(e){
+  e.preventDefault();
+  var err = $('err'); err.textContent = '';
+  var cod = q.get('c') || '';
+  if (!/^MT-\d{6}-[A-Z0-9]{4}$/.test(cod)) return err.textContent = 'Abrí esta página desde el botón del mail que te mandamos.';
+  var permiso = radio('permiso'); if (!permiso) return err.textContent = 'Elegí cómo nos das permiso en ARCA.';
+  var datos = { accion:'datos', codigo:cod, permiso:permiso, extras: permiso === 'Delego el servicio' && $('extras').checked, web:'' };
+  var b = $('enviar'); b.disabled = true; b.textContent = 'Enviando…';
+  fetch(SCRIPT_URL, { method:'POST', credentials:'omit', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify(datos) })
+    .then(function(r){ return r.json(); })
+    .then(function(d){
+      if (!d.ok) throw new Error(d.error || 'error');
+      $('form').querySelectorAll('section')[0].classList.add('oculto'); b.classList.add('oculto');
+      $('ok').classList.remove('oculto'); $('ok').scrollIntoView({behavior:'smooth'});
+    })
+    .catch(function(x){
+      b.disabled = false; b.textContent = 'Listo, ya hice estos pasos';
+      err.textContent = (x && x.message === 'codigo') ? 'No encontramos tu pedido. Abrí esta página desde el botón del mail.' : 'No se pudo enviar. Probá de nuevo o escribinos por WhatsApp al 3464 56-8193.';
+    });
+});
+</script>
+</body>
+</html>
