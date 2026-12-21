@@ -40,6 +40,15 @@ input:focus,select:focus{outline:none;border-color:var(--violet-soft);background
 .oculto{display:none!important}
 ol.pasos{margin:8px 0 0;padding-left:22px;font-size:13.5px;line-height:1.6}
 ol.pasos img{display:block;max-width:100%;border:1px solid var(--line);border-radius:8px;margin:6px 0 12px;box-shadow:0 2px 8px rgba(76,29,149,.08)}
+details.multi{border:1px solid var(--line);border-radius:9px;background:#FBFAFF;margin-top:3px}
+details.multi[open]{background:#fff;border-color:var(--violet-soft)}
+details.multi summary{padding:10px 11px;font-size:14px;cursor:pointer;list-style:none;position:relative}
+details.multi summary::-webkit-details-marker{display:none}
+details.multi summary::after{content:"▾";position:absolute;right:12px;color:var(--soft)}
+.multi-list{max-height:240px;overflow:auto;border-top:1px solid var(--line);padding:4px 0}
+.multi-list label{display:flex;gap:9px;align-items:center;padding:7px 12px;font-size:14px;cursor:pointer}
+.multi-list label:hover{background:var(--ok-bg)}
+.multi-list input{accent-color:var(--violet);width:17px;height:17px}
 .contacto{font-size:14px;line-height:1.7}.contacto a{color:var(--violet);font-weight:600}
 .seguro{background:var(--ok-bg);border-radius:10px;padding:10px 12px;font-size:13px;margin:6px 0 4px;color:var(--navy)}
 .total{font-size:15px}.total b{font-size:24px;color:var(--violet)}
@@ -61,7 +70,7 @@ ol.pasos img{display:block;max-width:100%;border:1px solid var(--line);border-ra
   <h2><span class="n">1</span>Completá tus datos</h2>
 
   <div class="item"><div class="q">1. DNI</div>
-    <input type="text" id="dni" inputmode="numeric" maxlength="10" placeholder="Solo números">
+    <input type="text" id="dni" inputmode="numeric" maxlength="8" placeholder="Solo números, hasta 8">
   </div>
 
   <div class="item"><div class="q">2. Domicilio donde vivís</div>
@@ -97,13 +106,13 @@ ol.pasos img{display:block;max-width:100%;border:1px solid var(--line);border-ra
     <div class="extra oculto" id="local-alq">
       <div class="g g2">
         <div><label class="f">Alquiler por mes ($)</label><input type="text" id="alq" inputmode="numeric"></div>
-        <div><label class="f">DNI de la persona que te alquila</label><input type="text" id="alq_dni" inputmode="numeric" maxlength="11"></div>
+        <div><label class="f">DNI de la persona que te alquila</label><input type="text" id="alq_dni" inputmode="numeric" maxlength="8"></div>
       </div>
     </div>
   </div>
 
-  <div class="item"><div class="q">5. ¿En qué provincia vas a vender?</div>
-    <select id="prov"><option value="">Elegí la provincia</option></select>
+  <div class="item"><div class="q">5. ¿En qué provincias vas a vender? <small>(podés elegir más de una)</small></div>
+    <details class="multi" id="prov-box"><summary id="prov-sum">Elegí las provincias</summary><div class="multi-list" id="prov"></div></details>
   </div>
 
   <div class="item"><div class="q">6. ¿Qué vendés?</div>
@@ -176,8 +185,11 @@ var PROVINCIAS = ['Buenos Aires','Ciudad Autónoma de Buenos Aires','Catamarca',
 var OBRAS_SOCIALES = ["0-0150-8 (001508) · OSSACRA – Obra Social de la Asociación Civil Prosindicato de Amas de Casa de la República Argentina", "0-0210-5 (002105) · OSPROTURA – Obra Social Profesionales del Turf de la República Argentina", "0-0260-0 (002600) · OSTCARA – Obra Social de los Trabajadores de la Carne y Afines de la República Argentina", "0-0340-5 (003405) · OSAMOC – Obra Social Asociación Mutual de los Obreros Católicos Padre Federico Grote", "0-0350-4 (003504) · OSTAXBA – Obra Social de Conductores Titulares de Taxis de la Ciudad Autónoma de Buenos Aires", "0-0360-3 (003603) · OSPM – Obra Social Programas Médicos Sociedad Argentina de Consultoría Mutual", "0-0380-1 (003801) · OSPYSA – Obra Social de la Prevención y la Salud", "1-0290-4 (102904) · OSBLYCA – Obra Social del Personal de Barracas de Lanas, Cueros y Anexos", "1-0460-3 (104603) · OSOC – Obra Social de Operadores Cinematográficos", "1-0480-1 (104801) · OSCAMGLYP – Obra Social de Colocadores de Azulejos, Mosaicos, Graniteros, Lustradores y Porcelaneros", "1-0620-3 (106203) · OSPEDICI – Obra Social del Personal de Distribuidoras Cinematográficas de la República Argentina", "1-0790-9 (107909) · Obra Social del Personal de la Industria Fideera", "1-0800-1 (108001) · OSPIFSE – Obra Social para el Personal de la Industria Forestal de Santiago del Estero", "1-0970-7 (109707) · Obra Social del Personal de Imprentas, Diarios y Afines", "1-1130-8 (111308) · Obra Social de Maquinistas de Teatro y Televisión", "1-1150-6 (111506) · Obra Social Asociación Profesional de Capitanes y Baqueanos Fluviales y Personal con Conocimiento de Zona de la Marina Mercante", "1-1280-6 (112806) · OSDEM – Obra Social de Músicos", "1-1380-9 (113809) · OSOCNA – Obra Social de Comisarios Navales", "1-1510-2 (115102) · OSTPBA – Obra Social de Trabajadores de Prensa de Buenos Aires", "1-1770-2 (117702) · OSPREN – Obra Social del Personal de Prensa de Mar del Plata", "1-1800-2 (118002) · OSEPC – Obra Social de Empleados de Prensa de Córdoba", "1-1820-0 (118200) · OSAPM – Obra Social de Agentes de Propaganda Médica de la República Argentina", "1-1990-6 (119906) · Obra Social de Serenos de Buques", "1-2170-5 (121705) · OSPAT – Obra Social del Personal de la Actividad del Turf", "1-2190-3 (121903) · OSV – Obra Social de Vareadores", "1-2210-4 (122104) · ANDAR – Obra Social de Viajantes Vendedores de la República Argentina", "1-2250-0 (122500) · OSPIV – Obra Social del Personal de la Industria del Vidrio", "1-2360-2 (123602) · OSTP – Obra Social de Trabajadores de Perkins Argentina S.A.I.C.", "1-2370-1 (123701) · OSPETAX – Obra Social de Peones de Taxis de la Capital Federal", "1-2390-9 (123909) · OSVARA – Obra Social de Vendedores Ambulantes de la República Argentina", "1-2680-9 (126809) · OSCRAIA – Obra Social de Conductores de Remises y Autos al Instante y Afines", "1-2720-8 (127208) · OSMMEDT – Obra Social de Mandos Medios de Telecomunicaciones en la República Argentina y Mercosur", "1-2740-6 (127406) · OSOETSYLARA – Obra Social de Obreros y Empleados Tintoreros Sombrereros y Lavaderos de la República Argentina", "1-2850-8 (128508) · OSFYB – Obra Social de Farmacéuticos y Bioquímicos", "4-0040-4 (400404) · SERVESALUD – Obra Social del Personal de Dirección de la Industria Cervecera y Maltera", "4-0120-9 (401209) · OSIM – Obra Social del Personal de Dirección de la Industria Metalúrgica y demás Actividades Empresarias", "4-0170-4 (401704) · OSDEPYM – Obra Social de Empresarios, Profesionales y Monotributistas", "4-0220-2 (402202) · OSMITA – Obra Social Mutualidad Industrial Textil Argentina", "4-0260-8 (402608) · ASSPE – Obra Social Asociación de Servicios Sociales para Empresarios y Personal de Dirección de Empresas del Comercio, Servicios, Producción, Industria y Civil", "4-0270-7 (402707) · OSDO – Obra Social de Dirección", "4-0280-6 (402806) · OSDAAP – Obra Social de Dirección de la Actividad Aerocomercial Privada", "9-0170-9 (901709) · UNIMEDICA – Mutual Médica Concordia", "9-0180-8 (901808) · AMPES – Asociación Mutual de Participantes de Economía Solidaria", "9-0390-3 (903903) · METCBA – MET-Córdoba S.A.", "9-0410-4 (904104) · PRIVAMED – Privamed S.A.", "9-0470-8 (904708) · AMCI – Asociación Mutual del Control Integral", "9-0500-8 (905008) · ARPSALUD – Administración Recursos para Salud S.A.", "9-0510-7 (905107) · AMSTERDAM – Amsterdam Salud S.A."];
 function $(id){ return document.getElementById(id); }
 function llenar(sel, arr){ arr.forEach(function(t){ var o=document.createElement('option'); o.value=o.textContent=t; sel.appendChild(o); }); }
-llenar($('prov'), PROVINCIAS); llenar($('os_list'), OBRAS_SOCIALES);
+PROVINCIAS.forEach(function(t){ var l=document.createElement('label'); l.innerHTML='<input type="checkbox" name="prov" value="'+t+'"> '+t; $('prov').appendChild(l); });
+function provs(){ return Array.prototype.map.call(document.querySelectorAll('input[name=prov]:checked'), function(x){ return x.value; }); }
+$('prov').addEventListener('change', function(){ var p=provs(); $('prov-sum').textContent = p.length ? p.join(', ') : 'Elegí las provincias'; }); llenar($('os_list'), OBRAS_SOCIALES);
 var q = new URLSearchParams(location.search); if (q.get('c')) $('cod').textContent = q.get('c');
+['dni','alq_dni'].forEach(function(id){ $(id).addEventListener('input', function(){ this.value = this.value.replace(/\D/g,'').slice(0,8); }); });
 function ver(id, si){ $(id).classList.toggle('oculto', !si); }
 function radio(n){ var r=document.querySelector('input[name='+n+']:checked'); return r ? r.value : ''; }
 document.addEventListener('change', function(){
@@ -202,8 +214,8 @@ $('form').addEventListener('submit', function(e){
   if (!mismo && (!v('t_cp') || !v('t_calle') || !v('t_loc'))) return falta('domicilio donde vas a trabajar', 't_cp');
   var local = radio('local'); if (!local) return falta('si trabajás en un local');
   if (local !== 'No' && !v('m2')) return falta('metros cuadrados del local', 'm2');
-  if (local === 'Alquilado' && (!v('alq') || !v('alq_dni'))) return falta('alquiler y DNI de quien te alquila', 'alq');
-  if (!v('prov')) return falta('provincia', 'prov');
+  if (local === 'Alquilado' && (!v('alq') || !/^\d{7,8}$/.test(v('alq_dni')))) return falta('alquiler y DNI de quien te alquila (hasta 8 números)', 'alq');
+  if (!provs().length){ $('prov-box').open = true; return falta('en qué provincias vas a vender'); }
   var vende = radio('vende'); if (!vende) return falta('qué vendés');
   if (!v('desde')) return falta('desde qué fecha querés facturar', 'desde');
   if ($('otro').checked && !v('empleador')) return falta('DNI o CUIT de tu empleador', 'empleador');
@@ -212,7 +224,7 @@ $('form').addEventListener('submit', function(e){
   var permiso = radio('permiso'); if (!permiso) return falta('cómo nos das permiso en ARCA');
   var f = v('desde').split('-');
   var datos = { accion:'datos', codigo:cod, dni:v('dni').replace(/\./g,''), vive:dom('v'), trabaja: mismo ? 'Mismo que donde vive' : dom('t'),
-    local:local, m2:v('m2'), alquiler:v('alq'), alquilaDni:v('alq_dni'), provincia:v('prov'), vende:vende,
+    local:local, m2:v('m2'), alquiler:v('alq'), alquilaDni:v('alq_dni'), provincia:provs().join(', '), vende:vende,
     desde: f[2]+'/'+f[1]+'/'+f[0].slice(2), jubilado:$('jubilado').checked, otroTrabajo:$('otro').checked, empleador:v('empleador'),
     obraSocial: os === 'si' ? v('os_cual') : 'No tiene', permiso:permiso, web:'' };
   var b = $('enviar'); b.disabled = true; b.textContent = 'Enviando…';
