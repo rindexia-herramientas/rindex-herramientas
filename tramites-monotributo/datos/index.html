@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Completá tus datos — Alta para facturar · Rindex</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../../assets/logo-rindex.png">
+<style>
+:root{--navy:#1B1740;--violet:#7C3AED;--violet-soft:#A78BFA;--grad:linear-gradient(120deg,#7C3AED 0%,#C026D3 55%,#EC4899 100%);
+  --bg:#F5F3FC;--line:#E4DEF7;--text:#241E3D;--soft:#6B6484;--ok-bg:#F1EBFF;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Poppins","Segoe UI",Arial,sans-serif;padding-bottom:40px}
+header{background:var(--navy);background-image:radial-gradient(circle at 15% 20%,rgba(124,58,237,.35),transparent 45%),radial-gradient(circle at 85% 80%,rgba(236,72,153,.30),transparent 50%);color:#fff;padding:20px}
+.hi{max-width:720px;margin:0 auto;display:flex;gap:12px;align-items:center}
+.hi img{width:46px;height:46px;border-radius:50%}
+.hi b{font-size:18px;display:block}.hi span{font-size:12.5px;color:#CBB9FF}
+.hi .cod{margin-left:auto;background:rgba(255,255,255,.12);border-radius:999px;padding:5px 12px;font-size:12px;color:#fff;white-space:nowrap}
+main{max-width:720px;margin:0 auto;padding:20px 16px}
+.intro{font-size:14px;line-height:1.55;margin:0 0 16px}
+.sec{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:16px;box-shadow:0 4px 18px rgba(76,29,149,.06)}
+.sec>h2{font-size:17px;color:var(--navy);margin:0 0 4px;display:flex;gap:10px;align-items:center}
+.sec>h2 .n{display:inline-flex;width:26px;height:26px;border-radius:50%;background:var(--grad);color:#fff;font-size:13px;align-items:center;justify-content:center;flex:none}
+.sec>.sub{font-size:12.5px;color:var(--soft);margin:0 0 6px}
+.item{border-top:1px solid #EEE9FA;padding:14px 0 4px}
+.item:first-of-type{border-top:0}
+.item>.q{font-weight:700;font-size:14px;color:var(--navy);margin-bottom:6px}
+.item>.q small{font-weight:400;color:var(--soft)}
+label.f{display:block;font-size:12px;color:var(--soft);margin-top:8px}
+input[type=text],input[type=number],input[type=date],select{width:100%;padding:10px 11px;font-size:14px;border:1px solid var(--line);border-radius:9px;margin-top:3px;font-family:inherit;background:#FBFAFF;color:var(--text)}
+input:focus,select:focus{outline:none;border-color:var(--violet-soft);background:#fff;box-shadow:0 0 0 3px rgba(124,58,237,.12)}
+.g{display:grid;gap:10px}.g2{grid-template-columns:1fr 1fr}.g4{grid-template-columns:1.2fr 2.4fr 1fr 1fr}
+@media(max-width:560px){.g4{grid-template-columns:1fr 1fr}.g4 .ancho{grid-column:1/-1}}
+.op{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:11px;padding:11px 12px;margin-top:8px;cursor:pointer;font-size:14px;background:#FBFAFF}
+.op input{accent-color:var(--violet);width:18px;height:18px;margin:1px 0 0;flex:none}
+.op:has(input:checked){border-color:var(--violet);background:var(--ok-bg)}
+.op b{display:block}.op span{font-size:12.5px;color:var(--soft)}
+.fila{display:flex;flex-wrap:wrap;gap:8px}.fila .op{flex:1 1 140px}
+.extra{margin:8px 0 2px 28px;padding-left:12px;border-left:3px solid var(--violet-soft)}
+.oculto{display:none!important}
+ol.pasos{margin:8px 0 0;padding-left:22px;font-size:13.5px;line-height:1.6}
+.contacto{font-size:14px;line-height:1.7}.contacto a{color:var(--violet);font-weight:600}
+.seguro{background:var(--ok-bg);border-radius:10px;padding:10px 12px;font-size:13px;margin:6px 0 4px;color:var(--navy)}
+.total{font-size:15px}.total b{font-size:24px;color:var(--violet)}
+.btn{display:block;width:100%;text-align:center;text-decoration:none;margin-top:12px;border:none;border-radius:11px;padding:14px;font-family:inherit;font-size:15px;font-weight:700;color:#fff;background:var(--grad);cursor:pointer;box-shadow:0 8px 20px rgba(124,58,237,.28)}
+.btn.mp{background:#009EE3;box-shadow:0 8px 20px rgba(0,158,227,.25)}
+.hint{font-size:12px;color:var(--soft);margin-top:6px;line-height:1.45}
+.err{color:#B91C1C;font-size:13px;margin-top:10px;min-height:1em}
+.ok{background:#E9FBEF;border:1px solid #B7EDC7;border-radius:14px;padding:18px;color:#166534;font-size:14px;line-height:1.6}
+</style>
+</head>
+<body>
+<header><div class="hi"><img src="../../assets/logo-rindex.png" alt=""><div><b>Rindex</b><span>Alta para facturar</span></div><span class="cod" id="cod">MT-000000-XXXX</span></div></header>
+
+<main>
+<p class="intro">¡Hola! Son tres pasos y nosotros hacemos el resto. Completá todo en esta página y tocá <b>Enviar</b> al final.</p>
+<form id="form" novalidate>
+
+<section class="sec">
+  <h2><span class="n">1</span>Completá tus datos</h2>
+
+  <div class="item"><div class="q">1. DNI</div>
+    <input type="text" id="dni" inputmode="numeric" maxlength="10" placeholder="Solo números">
+  </div>
+
+  <div class="item"><div class="q">2. Domicilio donde vivís</div>
+    <div class="g g4">
+      <div><label class="f">Código postal</label><input type="text" id="v_cp" maxlength="8"></div>
+      <div class="ancho"><label class="f">Calle y número</label><input type="text" id="v_calle" maxlength="80"></div>
+      <div><label class="f">Piso <small>(opcional)</small></label><input type="text" id="v_piso" maxlength="5"></div>
+      <div><label class="f">Depto <small>(opcional)</small></label><input type="text" id="v_depto" maxlength="5"></div>
+    </div>
+    <label class="f">Localidad</label><input type="text" id="v_loc" maxlength="60">
+  </div>
+
+  <div class="item"><div class="q">3. Domicilio donde vas a trabajar</div>
+    <label class="op"><input type="checkbox" id="mismo"><div><b>Es el mismo donde vivo</b></div></label>
+    <div id="trabajo">
+      <div class="g g4">
+        <div><label class="f">Código postal</label><input type="text" id="t_cp" maxlength="8"></div>
+        <div class="ancho"><label class="f">Calle y número</label><input type="text" id="t_calle" maxlength="80"></div>
+        <div><label class="f">Piso <small>(opcional)</small></label><input type="text" id="t_piso" maxlength="5"></div>
+        <div><label class="f">Depto <small>(opcional)</small></label><input type="text" id="t_depto" maxlength="5"></div>
+      </div>
+      <label class="f">Localidad</label><input type="text" id="t_loc" maxlength="60">
+    </div>
+  </div>
+
+  <div class="item"><div class="q">4. ¿Trabajás en un local?</div>
+    <div class="fila">
+      <label class="op"><input type="radio" name="local" value="No"><div><b>No</b></div></label>
+      <label class="op"><input type="radio" name="local" value="Propio"><div><b>Local propio</b></div></label>
+      <label class="op"><input type="radio" name="local" value="Alquilado"><div><b>Local alquilado</b></div></label>
+    </div>
+    <div class="extra oculto" id="local-m2"><label class="f">Metros cuadrados</label><input type="number" id="m2" min="1" inputmode="numeric"></div>
+    <div class="extra oculto" id="local-alq">
+      <div class="g g2">
+        <div><label class="f">Alquiler por mes ($)</label><input type="text" id="alq" inputmode="numeric"></div>
+        <div><label class="f">DNI de la persona que te alquila</label><input type="text" id="alq_dni" inputmode="numeric" maxlength="11"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="item"><div class="q">5. ¿En qué provincia vas a vender?</div>
+    <select id="prov"><option value="">Elegí la provincia</option></select>
+  </div>
+
+  <div class="item"><div class="q">6. ¿Qué vendés?</div>
+    <div class="fila">
+      <label class="op"><input type="radio" name="vende" value="Productos"><div><b>Productos</b></div></label>
+      <label class="op"><input type="radio" name="vende" value="Servicios"><div><b>Servicios</b></div></label>
+      <label class="op"><input type="radio" name="vende" value="Ambas"><div><b>Ambas</b></div></label>
+    </div>
+  </div>
+
+  <div class="item"><div class="q">7. ¿Desde qué fecha querés facturar?</div>
+    <input type="date" id="desde">
+  </div>
+
+  <div class="item"><div class="q">8. Otros ingresos <small>(tildá si corresponde)</small></div>
+    <label class="op"><input type="checkbox" id="jubilado"><div><b>Soy jubilado/a</b></div></label>
+    <label class="op"><input type="checkbox" id="otro"><div><b>Tengo otro trabajo en relación de dependencia</b></div></label>
+    <div class="extra oculto" id="otro-x"><label class="f">DNI o CUIT de tu empleador</label><input type="text" id="empleador" inputmode="numeric" maxlength="13"></div>
+  </div>
+
+  <div class="item"><div class="q">9. Obra social</div>
+    <div class="fila">
+      <label class="op"><input type="radio" name="os" value="si"><div><b>Tengo obra social</b></div></label>
+      <label class="op"><input type="radio" name="os" value="no"><div><b>No tengo obra social</b></div></label>
+    </div>
+    <div class="extra oculto" id="os-x"><label class="f">¿Cuál? Escribí el nombre o la sigla y elegila de la lista</label><input type="text" id="os_cual" list="os_list" autocomplete="off" placeholder="Ej.: OSDEPYM, músicos, prensa…"><datalist id="os_list"></datalist></div>
+  </div>
+</section>
+
+<section class="sec">
+  <h2><span class="n">2</span>Danos permiso en ARCA</h2>
+  <div class="seguro">🔒 Nunca te vamos a pedir tu clave fiscal.</div>
+  <label class="op"><input type="radio" name="permiso" value="Delego el servicio"><div><b>Opción 1: Delego el servicio</b><span>Te explicamos paso por paso. Es simple y más rápido.</span></div></label>
+  <div class="extra oculto" id="perm1">
+    <ol class="pasos">
+      <li>Entrá a <b>arca.gob.ar</b> con tu CUIT y tu clave fiscal.</li>
+      <li>Abrí <b>Administrador de Relaciones</b>.</li>
+      <li>Tocá <b>Nueva Relación</b>.</li>
+      <li>En “Servicio”, tocá <b>Buscar</b>, después <b>ARCA</b>, <b>Servicios interactivos</b> y elegí <b>Monotributo</b>.</li>
+      <li>En “Representante”, tocá <b>Buscar</b> y poné el CUIT <b>27-37817001-5</b>. Tiene que aparecer <b>Stefania Ciliberti</b>.</li>
+      <li>Tocá <b>Confirmar</b>.</li>
+      <li>Repetí desde “Nueva Relación” y esta vez elegí <b>Administración de puntos de venta y domicilios</b>.</li>
+    </ol>
+  </div>
+  <label class="op"><input type="radio" name="permiso" value="Prefiero que me contacten por WhatsApp"><div><b>Opción 2: Contacto por WhatsApp</b><span>Te ayudamos a dar el acceso y resolvemos tus dudas.</span></div></label>
+  <div class="extra oculto contacto" id="perm2">
+    💬 WhatsApp: <a href="https://wa.me/5493464568193" target="_blank" rel="noopener">3464 56-8193</a><br>
+    ✉️ Mail: <a href="mailto:stciliberti@gmail.com">stciliberti@gmail.com</a>
+  </div>
+</section>
+
+<section class="sec">
+  <h2><span class="n">3</span>Hacé el pago</h2>
+  <p class="total">Total: <b>$ 58.600</b>, pago único.</p>
+  <a class="btn mp" href="https://mpago.la/268GSy4" target="_blank" rel="noopener">Pagar con Mercado Pago</a>
+  <p class="hint">Cuando pagues, respondé el mail que te mandamos con el comprobante.</p>
+</section>
+
+<div class="err" id="err"></div>
+<button type="submit" class="btn" id="enviar">Enviar mis datos</button>
+<p class="hint" style="text-align:center">Cuando se acredita el pago y tenemos tus datos y el permiso, hacemos el trabajo y te mandamos las constancias por mail.</p>
+</form>
+<div id="ok" class="ok oculto"><b>¡Listo, recibimos tus datos!</b><br>Si todavía no pagaste, podés hacerlo con el botón de Mercado Pago. Cuando pagues, respondé nuestro mail con el comprobante. Cualquier duda, escribinos por WhatsApp al 3464 56-8193.</div>
+</main>
+
+<script>
+var PROVINCIAS = ['Buenos Aires','Ciudad Autónoma de Buenos Aires','Catamarca','Chaco','Chubut','Córdoba','Corrientes','Entre Ríos','Formosa','Jujuy','La Pampa','La Rioja','Mendoza','Misiones','Neuquén','Río Negro','Salta','San Juan','San Luis','Santa Cruz','Santa Fe','Santiago del Estero','Tierra del Fuego','Tucumán'];
+// Padrón de la Superintendencia de Servicios de Salud: agentes que aceptan monotributistas (actualizado al 21/12/26)
+var OBRAS_SOCIALES = ["AMCI – Asociación Mutual del Control Integral", "AMPES – Asociación Mutual de Participantes de Economía Solidaria", "AMSTERDAM – Amsterdam Salud S.A.", "ANDAR – Obra Social de Viajantes Vendedores de la República Argentina", "ARPSALUD – Administración Recursos para Salud S.A.", "ASSPE – Obra Social Asociación de Servicios Sociales para Empresarios y Personal de Dirección de Empresas del Comercio, Servicios, Producción, Industria y Civil", "METCBA – MET-Córdoba S.A.", "OSAMOC – Obra Social Asociación Mutual de los Obreros Católicos Padre Federico Grote", "OSAPM – Obra Social de Agentes de Propaganda Médica de la República Argentina", "OSBLYCA – Obra Social del Personal de Barracas de Lanas, Cueros y Anexos", "OSCAMGLYP – Obra Social de Colocadores de Azulejos, Mosaicos, Graniteros, Lustradores y Porcelaneros", "OSCRAIA – Obra Social de Conductores de Remises y Autos al Instante y Afines", "OSDAAP – Obra Social de Dirección de la Actividad Aerocomercial Privada", "OSDEM – Obra Social de Músicos", "OSDEPYM – Obra Social de Empresarios, Profesionales y Monotributistas", "OSDO – Obra Social de Dirección", "OSEPC – Obra Social de Empleados de Prensa de Córdoba", "OSFYB – Obra Social de Farmacéuticos y Bioquímicos", "OSIM – Obra Social del Personal de Dirección de la Industria Metalúrgica y demás Actividades Empresarias", "OSMITA – Obra Social Mutualidad Industrial Textil Argentina", "OSMMEDT – Obra Social de Mandos Medios de Telecomunicaciones en la República Argentina y Mercosur", "OSOC – Obra Social de Operadores Cinematográficos", "OSOCNA – Obra Social de Comisarios Navales", "OSOETSYLARA – Obra Social de Obreros y Empleados Tintoreros Sombrereros y Lavaderos de la República Argentina", "OSPAT – Obra Social del Personal de la Actividad del Turf", "OSPEDICI – Obra Social del Personal de Distribuidoras Cinematográficas de la República Argentina", "OSPETAX – Obra Social de Peones de Taxis de la Capital Federal", "OSPIFSE – Obra Social para el Personal de la Industria Forestal de Santiago del Estero", "OSPIV – Obra Social del Personal de la Industria del Vidrio", "OSPM – Obra Social Programas Médicos Sociedad Argentina de Consultoría Mutual", "OSPREN – Obra Social del Personal de Prensa de Mar del Plata", "OSPROTURA – Obra Social Profesionales del Turf de la República Argentina", "OSPYSA – Obra Social de la Prevención y la Salud", "OSSACRA – Obra Social de la Asociación Civil Prosindicato de Amas de Casa de la República Argentina", "OSTAXBA – Obra Social de Conductores Titulares de Taxis de la Ciudad Autónoma de Buenos Aires", "OSTCARA – Obra Social de los Trabajadores de la Carne y Afines de la República Argentina", "OSTP – Obra Social de Trabajadores de Perkins Argentina S.A.I.C.", "OSTPBA – Obra Social de Trabajadores de Prensa de Buenos Aires", "OSV – Obra Social de Vareadores", "OSVARA – Obra Social de Vendedores Ambulantes de la República Argentina", "PRIVAMED – Privamed S.A.", "SERVESALUD – Obra Social del Personal de Dirección de la Industria Cervecera y Maltera", "UNIMEDICA – Mutual Médica Concordia"];
+function $(id){ return document.getElementById(id); }
+function llenar(sel, arr){ arr.forEach(function(t){ var o=document.createElement('option'); o.value=o.textContent=t; sel.appendChild(o); }); }
+llenar($('prov'), PROVINCIAS); llenar($('os_list'), OBRAS_SOCIALES);
+var q = new URLSearchParams(location.search); if (q.get('c')) $('cod').textContent = q.get('c');
+function ver(id, si){ $(id).classList.toggle('oculto', !si); }
+function radio(n){ var r=document.querySelector('input[name='+n+']:checked'); return r ? r.value : ''; }
+document.addEventListener('change', function(){
+  ver('trabajo', !$('mismo').checked);
+  var l = radio('local'); ver('local-m2', l==='Propio'||l==='Alquilado'); ver('local-alq', l==='Alquilado');
+  ver('otro-x', $('otro').checked);
+  ver('os-x', radio('os')==='si');
+  var p = radio('permiso'); ver('perm1', p==='Delego el servicio'); ver('perm2', p==='Prefiero que me contacten por WhatsApp');
+});
+var SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyAAPROdw6lL0zxZajkK2gu0ouQiQX24KEr9lDSy9U42flGrmSMZtnjwZilkVQIzOzTSQ/exec';
+function v(id){ return $(id).value.trim(); }
+function dom(p){ return { cp:v(p+'_cp'), calle:v(p+'_calle'), piso:v(p+'_piso'), depto:v(p+'_depto'), localidad:v(p+'_loc') }; }
+$('form').addEventListener('submit', function(e){
+  e.preventDefault();
+  var err = $('err'); err.style.color = ''; err.textContent = '';
+  var cod = q.get('c') || '';
+  var falta = function(t, id){ err.textContent = 'Falta completar: ' + t; if (id) $(id).focus(); };
+  if (!/^MT-\d{6}-[A-Z0-9]{4}$/.test(cod)) return err.textContent = 'Abrí esta página desde el botón del mail que te mandamos.';
+  if (!/^\d{7,8}$/.test(v('dni').replace(/\./g,''))) return falta('DNI (solo números)', 'dni');
+  if (!v('v_cp') || !v('v_calle') || !v('v_loc')) return falta('domicilio donde vivís', 'v_cp');
+  var mismo = $('mismo').checked;
+  if (!mismo && (!v('t_cp') || !v('t_calle') || !v('t_loc'))) return falta('domicilio donde vas a trabajar', 't_cp');
+  var local = radio('local'); if (!local) return falta('si trabajás en un local');
+  if (local !== 'No' && !v('m2')) return falta('metros cuadrados del local', 'm2');
+  if (local === 'Alquilado' && (!v('alq') || !v('alq_dni'))) return falta('alquiler y DNI de quien te alquila', 'alq');
+  if (!v('prov')) return falta('provincia', 'prov');
+  var vende = radio('vende'); if (!vende) return falta('qué vendés');
+  if (!v('desde')) return falta('desde qué fecha querés facturar', 'desde');
+  if ($('otro').checked && !v('empleador')) return falta('DNI o CUIT de tu empleador', 'empleador');
+  var os = radio('os'); if (!os) return falta('obra social');
+  if (os === 'si' && OBRAS_SOCIALES.indexOf(v('os_cual')) < 0) return falta('elegí tu obra social de la lista', 'os_cual');
+  var permiso = radio('permiso'); if (!permiso) return falta('cómo nos das permiso en ARCA');
+  var f = v('desde').split('-');
+  var datos = { accion:'datos', codigo:cod, dni:v('dni').replace(/\./g,''), vive:dom('v'), trabaja: mismo ? 'Mismo que donde vive' : dom('t'),
+    local:local, m2:v('m2'), alquiler:v('alq'), alquilaDni:v('alq_dni'), provincia:v('prov'), vende:vende,
+    desde: f[2]+'/'+f[1]+'/'+f[0].slice(2), jubilado:$('jubilado').checked, otroTrabajo:$('otro').checked, empleador:v('empleador'),
+    obraSocial: os === 'si' ? v('os_cual') : 'No tiene', permiso:permiso, web:'' };
+  var b = $('enviar'); b.disabled = true; b.textContent = 'Enviando…';
+  fetch(SCRIPT_URL, { method:'POST', credentials:'omit', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify(datos) })
+    .then(function(r){ return r.json(); })
+    .then(function(d){
+      if (!d.ok) throw new Error(d.error || 'error');
+      $('form').querySelectorAll('section')[0].classList.add('oculto');
+      $('enviar').classList.add('oculto'); err.textContent = '';
+      $('ok').classList.remove('oculto'); $('ok').scrollIntoView({behavior:'smooth'});
+    })
+    .catch(function(x){
+      b.disabled = false; b.textContent = 'Enviar mis datos';
+      err.textContent = (x && x.message === 'codigo') ? 'No encontramos tu pedido. Abrí esta página desde el botón del mail.' : 'No se pudo enviar. Probá de nuevo o escribinos por WhatsApp al 3464 56-8193.';
+    });
+});
+</script>
+</body>
+</html>
