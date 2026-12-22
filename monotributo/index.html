@@ -114,6 +114,13 @@ table.dtable td.small{font-size:10px;color:var(--text-soft);}
 .footnote{font-size:10.5px;color:var(--text-soft);text-align:center;margin-top:22px;line-height:1.5;}
 .footnote a{color:var(--violet);text-decoration:none;font-weight:600;}
 
+/* ---------- SERVICIO DE RECATEGORIZACIÓN ---------- */
+.cta-recat{display:none;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;background:var(--ok-bg);border:1.5px solid var(--violet-soft);border-radius:16px;padding:16px 18px;margin-top:16px;}
+.cta-recat .t{font-size:15px;font-weight:800;color:var(--navy);}
+.cta-recat .d{font-size:12px;color:var(--text);margin-top:3px;line-height:1.45;}
+.cta-recat .txt{flex:1 1 280px;}
+.cta-recat a.btn{text-decoration:none;font-size:13px;padding:12px 18px;text-align:center;}
+
 /* ---------- ANALIZADOR DE COMPROBANTES ---------- */
 .an-wrap{max-width:1100px;margin:0 auto;padding:0 18px;}
 .an-card{background:var(--card-bg);border:1px solid var(--line);border-radius:16px;padding:20px 20px 22px;box-shadow:0 4px 18px rgba(76,29,149,.06);}
@@ -248,6 +255,14 @@ table.mtable td.warn{color:#B0263B;font-weight:700;}
         <div class="lbl">Uso del tope de tu categoría</div>
         <div class="barra-bg"><div class="barra-fill" id="barra_fill" style="width:0%"></div></div>
         <div class="barra-txt" id="barra_txt">Cargá tu facturación para ver el detalle.</div>
+      </div>
+
+      <div class="cta-recat" id="ctaRecat">
+        <div class="txt">
+          <div class="t">¿Esta categoría no es la que tenés hoy?</div>
+          <div class="d">Puede que te toque recategorizarte. El plazo vence el <b id="ctaVence"></b> y lo podemos hacer por vos, sin que nos des tu clave fiscal.</div>
+        </div>
+        <a class="btn" href="../tramites-monotributo/?tramite=recategorizacion">Quiero que lo hagan por mí</a>
       </div>
 
       <div class="detalle">
@@ -464,6 +479,9 @@ function render(){
     ? 'Usaste <b>'+pct.toFixed(0)+'%</b> del tope de la categoría '+cat.letra+' (hasta '+money(cat.tope_facturacion)+' anuales).'
     : 'Cargá tu facturación para ver el detalle.';
 
+  document.getElementById('ctaRecat').style.display = facturacion > 0 && !usarEstimado ? 'flex' : 'none';
+  document.getElementById('ctaVence').textContent = proximoVencimientoRecat();
+
   let html = '';
   html += fila('Impuesto integrado ('+ (tipo==='servicios'?'servicios':'venta de bienes') +')', impuesto);
   html += fila('Aporte jubilatorio (SIPA)'+(!jc.sipa?' — jubilado/a, no paga':(chk('chk_jubilado')?' — jubilado/a, el de la categoría A':'')), sipa);
@@ -475,6 +493,13 @@ function render(){
   document.getElementById('tbl_detalle').innerHTML = html;
 }
 
+/* la recategorización vence el 5 de febrero y el 5 de agosto */
+function proximoVencimientoRecat(hoy){
+  hoy = hoy || new Date();
+  const y = hoy.getFullYear(), hoy0 = new Date(y, hoy.getMonth(), hoy.getDate());
+  const f = [new Date(y,1,5), new Date(y,7,5), new Date(y+1,1,5)].find(d => d >= hoy0);
+  return '05/'+String(f.getMonth()+1).padStart(2,'0')+'/'+String(f.getFullYear()).slice(2);
+}
 function fila(concepto, monto){
   return '<tr><td class="concepto">'+concepto+'</td><td class="num">'+money(monto)+'</td></tr>';
 }
@@ -896,7 +921,7 @@ cargarDatos();
 <script>
 (function(){
   var nombres={'':'Inicio / Liquidador','convertidor':'Conversor','calculadora-sueldo':'Calculadora de Sueldo','control-costos':'Gestión de Costos','monotributo':'Monotributo','despidos':'Indemnización','vencimientos':'Vencimientos','aguinaldo':'Aguinaldo'};
-  var seg=(location.pathname.replace(/^\/rindex-herramientas\/?/,'').split('/')[0]||'');
+  var seg=(location.pathname.replace(/^\/(rindex-herramientas(\/|$))?/,'').split('/')[0]||'');
   var tool=nombres[seg]||seg||'Inicio';
   function send(nombre){
     var p='uso/'+tool+' · '+nombre;

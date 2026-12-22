@@ -201,6 +201,13 @@ document.querySelectorAll('.serv').forEach(function(b){
   });
 });
 
+/* ?tramite=recategorizacion o ?tramite=alta abre directo ese formulario */
+(function(){
+  var t = {recategorizacion:'rec', alta:'alta'}[new URLSearchParams(location.search).get('tramite')], b = null;
+  document.querySelectorAll('.serv').forEach(function(x){ if (x.dataset.s === t) b = x; });
+  if (b) b.click();
+})();
+
 function categoria(anual){
   if (!CATS.length || !anual) return null;
   for (var i = 0; i < CATS.length; i++) if (anual <= CATS[i].tope_facturacion) return CATS[i].letra;
